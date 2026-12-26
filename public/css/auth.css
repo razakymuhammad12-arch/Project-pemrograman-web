@@ -263,3 +263,374 @@ body {
         padding: 25px 20px;
     }
 }
+
+
+/* =========================
+   HALAMAN REGISTER
+========================= */
+
+.register-page {
+    display: flex;
+    min-height: 100vh;
+    background: #f7f8fa;
+}
+
+/* PANEL KIRI */
+
+.register-left {
+    width: 50%;
+    padding: 35px 40px;
+    color: white;
+    background: linear-gradient(135deg, #101c32, #442014);
+}
+
+.register-logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.register-logo img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+}
+
+.register-brand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.register-brand h3 {
+    font-size: 15px;
+}
+
+.register-brand h3 span,
+.register-card h3 span {
+    color: #ed5b0b;
+}
+
+.register-brand small {
+    background: #34343b;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+/* ILUSTRASI */
+
+.register-illustration {
+    height: 170px;
+    margin-top: 22px;
+    padding: 20px;
+    border: 1px solid #55515a;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-around;
+    align-items: end;
+    gap: 10px;
+}
+
+.building-small,
+.building-medium,
+.building-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e9a15d;
+    border: 2px solid #d98b46;
+    background: #26364c;
+}
+
+.building-small {
+    width: 48px;
+    height: 65px;
+    font-size: 30px;
+}
+
+.building-medium {
+    width: 65px;
+    height: 90px;
+    font-size: 28px;
+}
+
+.building-main {
+    width: 100px;
+    height: 115px;
+    position: relative;
+    flex-direction: column;
+    font-size: 20px;
+}
+
+.building-roof {
+    position: absolute;
+    top: -18px;
+    width: 100%;
+    height: 18px;
+    background: #d98b46;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.building-windows {
+    line-height: 30px;
+}
+
+.building-door {
+    position: absolute;
+    bottom: 0;
+    width: 20px;
+    height: 28px;
+    background: #a84d1e;
+}
+
+/* STATISTIK */
+
+.register-statistics {
+    display: flex;
+    justify-content: space-between;
+    margin: 22px 10px 35px;
+}
+
+.register-statistics h2 {
+    font-size: 19px;
+}
+
+.register-statistics p {
+    font-size: 10px;
+    color: #bdbdc5;
+    margin-top: 4px;
+}
+
+/* DESKRIPSI */
+
+.register-description .orange-line {
+    margin-bottom: 12px;
+}
+
+.register-description h1 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.register-description p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #d0cdd0;
+}
+
+.register-description ul {
+    padding-left: 20px;
+    margin-top: 18px;
+}
+
+.register-description li {
+    font-size: 10px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.register-description small {
+    display: block;
+    margin-top: 22px;
+    color: #aaa;
+    font-size: 10px;
+}
+
+/* PANEL KANAN */
+
+.register-right {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 350px;
+    padding: 25px;
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.register-card h3 {
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.register-card h2 {
+    font-size: 19px;
+    color: #172033;
+    margin-bottom: 5px;
+}
+
+.register-subtitle {
+    font-size: 10px;
+    color: #9299a6;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* FORM */
+
+.register-form-group {
+    margin-bottom: 14px;
+    min-width: 0;
+}
+
+.register-form-group > label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: #202b3d;
+}
+
+.register-form-group input,
+.register-form-group select {
+    width: 100%;
+    height: 39px;
+    padding: 0 11px;
+    border: 1px solid #d9dce2;
+    border-radius: 7px;
+    outline: none;
+    font-size: 10px;
+    background: white;
+}
+
+.register-form-group input:focus {
+    border-color: #ed5b0b;
+}
+
+/* PILIHAN PERAN */
+
+.role-options {
+    display: flex;
+    padding: 4px;
+    border-radius: 8px;
+    background: #f0f2f6;
+    gap: 3px;
+}
+
+.role-options label {
+    flex: 1;
+    cursor: pointer;
+}
+
+.role-options input {
+    display: none;
+}
+
+.role-options span {
+    display: block;
+    padding: 9px 3px;
+    text-align: center;
+    border-radius: 6px;
+    font-size: 9px;
+    color: #5f6673;
+}
+
+.role-options input:checked + span {
+    background: white;
+    color: #ed5b0b;
+    font-weight: 600;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.08);
+}
+
+/* EMAIL INFO */
+
+.email-info {
+    display: block;
+    margin-top: 7px;
+    font-size: 9px;
+    color: #3474c5;
+    line-height: 1.5;
+}
+
+/* PASSWORD */
+
+.register-password-row {
+    display: flex;
+    gap: 10px;
+}
+
+.register-password-row .register-form-group {
+    flex: 1;
+}
+
+/* BUTTON */
+
+.register-button {
+    width: 100%;
+    height: 39px;
+    border: none;
+    border-radius: 7px;
+    background: #ed5b0b;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.register-button:hover {
+    background: #d94e05;
+}
+
+/* LINK LOGIN */
+
+.register-login {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 10px;
+    color: #9299a6;
+}
+
+.register-login a {
+    color: #ed5b0b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .register-page {
+        flex-direction: column;
+    }
+
+    .register-left,
+    .register-right {
+        width: 100%;
+    }
+
+    .register-left {
+        padding: 30px 25px;
+    }
+
+    .register-right {
+        padding: 35px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .register-description h1 {
+        font-size: 23px;
+    }
+
+    .register-statistics h2 {
+        font-size: 15px;
+    }
+
+    .register-card {
+        padding: 22px 18px;
+    }
+
+    .register-password-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
