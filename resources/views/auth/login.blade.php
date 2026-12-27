@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -22,13 +21,13 @@
 
         <div class="brand">
             <h3>FJB <span>Itenas</span></h3>
-            <small>● Kampus Itenas Bandung</small>
+            <small>Kampus Itenas Bandung</small>
         </div>
 
         <div class="illustration">
             <div class="building">🏫</div>
             <div class="building">🏢</div>
-            <div class="building">📍</div>
+            <div class="building">📚</div>
         </div>
 
         <div class="statistics">
@@ -36,10 +35,12 @@
                 <h2>1.800+</h2>
                 <p>Civitas Aktif</p>
             </div>
+
             <div>
                 <h2>4 Titik</h2>
                 <p>Safe Zone COD</p>
             </div>
+
             <div>
                 <h2>100%</h2>
                 <p>Email Terverifikasi</p>
@@ -64,12 +65,11 @@
             </ul>
 
             <small>
-                © 2026 FJB Itenas · Jl. PH.H. Mustofa No. 23, Bandung
+                &copy; 2026 FJB Itenas &middot; Jl. PH.H. Mustofa No. 23, Bandung
             </small>
         </div>
 
     </div>
-
 
     <!-- PANEL KANAN -->
     <div class="right-panel">
@@ -85,41 +85,73 @@
                 katalog barang dan transaksi COD aman.
             </p>
 
-            <form action="#" method="POST">
+            @if (session('success'))
+                <div class="success-message">
+                    {{ session('success') }}
+                </div>
+            @endif
 
+            <form action="{{ url('/login') }}" method="POST">
                 @csrf
 
+                <!-- EMAIL -->
                 <div class="form-group">
-                    <label>Email Itenas</label>
+                    <label for="email">Email Itenas</label>
 
                     <input
                         type="email"
+                        id="email"
                         name="email"
                         placeholder="nama@mhs.itenas.ac.id"
+                        value="{{ old('email') }}"
                         required
                     >
+
+                    @error('email')
+                        <small class="error-message">{{ $message }}</small>
+                    @enderror
                 </div>
 
+                <!-- PASSWORD -->
                 <div class="password-heading">
-                    <label>Password</label>
+                    <label for="password">Password</label>
                     <a href="#">Lupa password?</a>
                 </div>
 
                 <div class="form-group">
                     <input
                         type="password"
+                        id="password"
                         name="password"
                         placeholder="Masukkan password"
                         required
                     >
+
+                    @error('password')
+                        <small class="error-message">{{ $message }}</small>
+                    @enderror
                 </div>
 
+                <!-- REMEMBER ME -->
+                <div class="form-group">
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="remember"
+                            value="1"
+                        >
+                        Ingat saya
+                    </label>
+                </div>
+
+                <!-- BUTTON -->
                 <button type="submit" class="login-button">
                     Masuk
                 </button>
 
             </form>
 
+            <!-- REGISTER LINK -->
             <div class="register-link">
                 Belum punya akun?
                 <a href="{{ url('/register') }}">
@@ -130,7 +162,7 @@
         </div>
 
         <div class="access-info">
-            ♧ Akses terbatas untuk civitas akademika Institut Teknologi Nasional Bandung
+            Akses terbatas untuk civitas akademika Institut Teknologi Nasional Bandung
         </div>
 
     </div>
