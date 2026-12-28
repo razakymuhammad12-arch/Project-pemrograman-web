@@ -634,3 +634,216 @@ body {
         gap: 0;
     }
 }
+
+
+/* ============================= */
+/* HALAMAN VERIFIKASI EMAIL */
+/* ============================= */
+
+.verify-body {
+    min-height: 100vh;
+    background: #f7f8fa;
+    display: flex;
+    flex-direction: column;
+    color: #172033;
+}
+
+/* Header */
+
+.verify-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 65px;
+    background: white;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.verify-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.verify-brand img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    position: relative;
+    top: -4px;
+}
+
+.verify-brand b {
+    color: #ed5b0b;
+}
+
+.back-register {
+    text-decoration: none;
+    color: #555;
+    font-size: 13px;
+}
+
+/* Konten utama */
+
+.verify-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.verify-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.verify-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.verify-card h1 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.verify-description {
+    color: #858b98;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.verify-email {
+    color: #ed5b0b;
+    font-weight: 600;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Input OTP */
+
+.otp-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px 0 15px;
+}
+
+.otp-inputs input {
+    width: 48px;
+    height: 55px;
+    border: 1px solid #d9dce2;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 21px;
+    font-weight: 600;
+    outline: none;
+}
+
+.otp-inputs input:focus {
+    border-color: #ed5b0b;
+}
+
+.otp-hint {
+    color: #858b98;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+/* Tombol verifikasi */
+
+.verify-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #ed5b0b;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.verify-button:hover {
+    background: #d94e05;
+}
+
+.resend-code {
+    font-size: 12px;
+    color: #858b98;
+    margin-top: 20px;
+}
+
+.resend-code b {
+    color: #ed5b0b;
+}
+
+/* Ganti email */
+
+.verify-divider {
+    height: 1px;
+    background: #eee;
+    margin: 25px 0;
+}
+
+.change-email {
+    font-size: 12px;
+    color: #858b98;
+}
+
+.change-email a {
+    color: #ed5b0b;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Informasi dan footer */
+
+.verify-help {
+    margin-top: 25px;
+    font-size: 11px;
+    color: #858b98;
+    text-align: center;
+}
+
+.verify-footer {
+    padding: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #999;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .verify-header {
+        padding: 18px 20px;
+    }
+
+    .verify-brand {
+        font-size: 17px;
+    }
+
+    .verify-card {
+        padding: 30px 20px;
+    }
+
+    .otp-inputs {
+        gap: 6px;
+    }
+
+    .otp-inputs input {
+        width: 40px;
+        height: 48px;
+    }
+}

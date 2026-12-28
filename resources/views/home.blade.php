@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FJB Itenas - Marketplace</title>
+
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="home-header">
+        <div class="header-container">
+
+            <a href="{{ url('/home') }}" class="home-logo">
+                <img src="{{ asset('images/Group 7.png') }}" alt="Logo FJB Itenas">
+                <span>FJB <b>Itenas</b></span>
+            </a>
+
+            <nav class="home-nav">
+                <a href="{{ url('/home') }}">Beranda</a>
+                <a href="#kategori">Kategori</a>
+                <a href="#produk">Produk</a>
+            </nav>
+
+            <div class="header-user">
+
+                @auth
+                    <span class="user-name">
+                        Halo, {{ Auth::user()->name }}
+                    </span>
+
+                    <a href="{{ route('login') }}" class="sell-button">
+                        Jual Barang
+                    </a>
+
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="logout-button">
+                            Keluar
+                        </button>
+                    </form>
+
+                @else
+                    <a href="{{ route('login') }}" class="login-button">
+                        Masuk
+                    </a>
+
+                    <a href="{{ route('register') }}" class="register-button">
+                        Daftar
+                    </a>
+
+                    <a href="{{ route('login') }}" class="sell-button">
+                        Jual Barang
+                    </a>
+                @endauth
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+        <!-- SEARCH -->
+        <section class="search-section">
+
+            <h1>Temukan Barang yang Kamu Butuhkan</h1>
+
+            <p>
+                Marketplace jual beli untuk keluarga besar Itenas.
+            </p>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Cari produk yang kamu inginkan..."
+                >
+
+                <button type="button">
+                    Cari
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- KATEGORI -->
+        <section class="category-section" id="kategori">
+
+            <h2>Kategori</h2>
+
+            <div class="category-list">
+                <a href="#produk">Semua</a>
+                <a href="#produk">Elektronik</a>
+                <a href="#produk">Fesyen</a>
+                <a href="#produk">Buku</a>
+                <a href="#produk">Aksesoris</a>
+                <a href="#produk">Lainnya</a>
+            </div>
+
+        </section>
+
+
+        <!-- AREA KATALOG PRODUK -->
+        <section class="product-section" id="produk">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Produk Terbaru</h2>
+
+                    <p>
+                        Temukan berbagai produk dari keluarga besar Itenas.
+                    </p>
+                </div>
+            </div>
+
+            <!--
+                AREA INI DISIAPKAN UNTUK DATA PRODUK DARI DATABASE.
+                Backend nantinya mengisi product-card di dalam product-grid.
+            -->
+
+            <div class="product-grid" id="productGrid">
+
+                <!-- Data produk dari backend akan ditampilkan di sini -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="home-footer">
+
+        <p>
+            &copy; 2026 FJB Itenas.
+            Marketplace Keluarga Besar Itenas.
+        </p>
+
+    </footer>
+
+</body>
+</html>
