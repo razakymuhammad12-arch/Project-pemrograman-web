@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
@@ -9,19 +10,27 @@ Route::get('/', function () {
 });
 
 Route::middleware('guest')->group(function () {
+    // Halaman Login
     Route::get('/login', function () {
         return view('auth.login');
     })->name('login');
 
     Route::post('/login', [AuthenticatedSessionController::class, 'store']);
 
+    // Halaman Register
     Route::get('/register', function () {
         return view('auth.register');
     })->name('register');
 
     Route::post('/register', [RegisteredUserController::class, 'store']);
+
+    // Halaman Verifikasi Email
+    Route::get('/verify', function () {
+        return view('auth.verify');
+    })->name('verify.preview');
 });
 
+// Logout
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
