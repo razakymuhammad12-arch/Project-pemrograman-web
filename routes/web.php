@@ -30,6 +30,11 @@ Route::middleware('guest')->group(function () {
     })->name('verify.preview');
 });
 
+// Homepage setelah login
+Route::get('/home', function () {
+    return view('home');
+})->name('home');
+
 // Logout
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')
