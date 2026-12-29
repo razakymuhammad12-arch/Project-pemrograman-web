@@ -35,6 +35,11 @@ Route::get('/home', function () {
     return view('home');
 })->name('home');
 
+// Preview halaman detail produk
+Route::get('/detail-produk', function () {
+    return view('produk.detail');
+})->name('produk.detail.preview');
+
 // Logout
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')
