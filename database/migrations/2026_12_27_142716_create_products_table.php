@@ -63,12 +63,15 @@ return new class extends Migration
 
             $table->timestamp('deleted_at')->nullable();
 
-            $table->index([
-                'moderation_status',
-                'availability_status',
-                'category_id',
-                'price',
-            ]);
+            $table->index(
+                [
+                    'moderation_status',
+                    'availability_status',
+                    'category_id',
+                    'price',
+                ],
+                'products_status_avail_cat_price_idx'
+            );
 
             $table->index('name');
         });
