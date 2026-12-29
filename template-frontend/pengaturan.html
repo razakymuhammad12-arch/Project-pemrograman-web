@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengaturan Akun: FJB Itenas</title>
+  <meta name="description" content="Ubah foto profil, nomor WhatsApp, prodi, angkatan, dan password akun FJB Itenas Anda.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/detail.css">
+  <link rel="stylesheet" href="./styles/workspace.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__left">
+        <a class="brand" href="./katalog.html" aria-label="Beranda FJB Itenas">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 6h18M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand__text">FJB <span>Itenas</span></span>
+        </a>
+      </div>
+      <div class="navbar__right">
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a class="nav-link" href="./katalog.html">Katalog</a>
+          <a class="nav-link" href="./jualan-saya.html">Jualan Saya</a>
+          <a class="nav-link" href="./transaksi-cod.html">Transaksi COD</a>
+          <a class="nav-link" href="./chat.html">Pesan</a>
+        </nav>
+        <a class="avatar" href="./pengaturan.html" aria-current="page" title="Pengaturan akun">FR</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div class="catalog-head">
+      <div>
+        <h1 class="catalog-head__title">Pengaturan Akun</h1>
+        <p class="catalog-head__sub">Perbarui informasi profil kampus, kontak WhatsApp, dan keamanan kata sandi.</p>
+      </div>
+      <a class="btn btn--secondary" href="./lupa-password.html">Reset lewat email</a>
+    </div>
+
+    <div class="settings-grid">
+      <section class="detail-card" aria-labelledby="edit-profile-heading">
+        <h2 class="section-heading" id="edit-profile-heading">Edit profil</h2>
+        <div class="photo-upload-row">
+          <div class="photo-preview" id="photo-preview">FR</div>
+          <div>
+            <label class="btn btn--secondary btn--compact" for="photo-input">Ganti foto profil</label>
+            <input class="sr-only" id="photo-input" type="file" accept="image/png,image/jpeg,image/webp">
+            <p class="upload-hint">JPG, PNG, atau WebP. Maksimal 2 MB.</p>
+          </div>
+        </div>
+
+        <form id="profile-form">
+          <div class="field">
+            <label for="pf-name">Nama lengkap</label>
+            <input id="pf-name" type="text" value="Farrell Razaky" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="pf-wa">Nomor WhatsApp</label>
+              <input id="pf-wa" type="tel" value="081234567890" required>
+            </div>
+            <div class="field">
+              <label for="pf-nrp">NRP</label>
+              <input id="pf-nrp" type="text" value="152023001" readonly>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="pf-prodi">Program studi</label>
+              <select id="pf-prodi">
+                <option value="Informatika" selected>Informatika</option>
+                <option value="Sistem Informasi">Sistem Informasi</option>
+                <option value="Teknik Elektro">Teknik Elektro</option>
+                <option value="Teknik Sipil">Teknik Sipil</option>
+                <option value="Arsitektur">Arsitektur</option>
+                <option value="DKV">Desain Komunikasi Visual</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pf-year">Angkatan</label>
+              <select id="pf-year">
+                <option value="2021">2021</option>
+                <option value="2022">2022</option>
+                <option value="2023" selected>2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn--primary" type="submit">Simpan profil</button>
+          <p class="modal__status" id="profile-status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="detail-card" aria-labelledby="change-pw-heading">
+        <h2 class="section-heading" id="change-pw-heading">Ganti password</h2>
+        <form id="pw-form">
+          <div class="field">
+            <label for="pw-old">Password saat ini</label>
+            <input id="pw-old" type="password" placeholder="Masukkan password lama" required>
+          </div>
+          <div class="field">
+            <label for="pw-new">Password baru</label>
+            <input id="pw-new" type="password" placeholder="Minimal 8 karakter" required>
+          </div>
+          <div class="field">
+            <label for="pw-confirm">Konfirmasi password baru</label>
+            <input id="pw-confirm" type="password" placeholder="Ulangi password baru" required>
+          </div>
+          <button class="btn btn--primary" type="submit">Perbarui password</button>
+          <p class="modal__status" id="pw-status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("photo-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) {
+        document.getElementById("profile-status").textContent = "Gagal unggah foto: ukuran file melebihi 2 MB.";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById("photo-preview").innerHTML = `<img src="${ev.target.result}" alt="Pratinjau foto profil">`;
+        document.getElementById("profile-status").textContent = "Foto profil siap disimpan.";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("profile-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("profile-status").textContent = "Perubahan profil disimpan (mode pratinjau).";
+    });
+
+    document.getElementById("pw-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const p1 = document.getElementById("pw-new").value;
+      const p2 = document.getElementById("pw-confirm").value;
+      const st = document.getElementById("pw-status");
+      if (p1.length < 8) {
+        st.textContent = "Password baru minimal 8 karakter.";
+        return;
+      }
+      if (p1 !== p2) {
+        st.textContent = "Konfirmasi password baru tidak cocok.";
+        return;
+      }
+      st.textContent = "Password berhasil diperbarui (mode pratinjau).";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

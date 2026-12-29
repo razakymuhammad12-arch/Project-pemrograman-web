@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog Barang &amp; Jasa Kampus: FJB Itenas</title>
+  <meta name="description" content="Jelajahi katalog barang dan jasa kampus Itenas lengkap dengan filter harga, kondisi, subkategori, Safe Zone COD, simpan favorit, dan laporan keamanan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/detail.css">
+  <link rel="stylesheet" href="./styles/katalog.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__left">
+        <a class="brand" href="./katalog.html" aria-label="Beranda FJB Itenas">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 6h18M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand__text">FJB <span>Itenas</span></span>
+        </a>
+        <label class="search-bar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+            <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="sr-only">Cari barang di sekitar Itenas</span>
+          <input type="search" id="search-input" placeholder="Cari buku, kamera, jasa kampus...">
+        </label>
+      </div>
+      <div class="navbar__right">
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a class="nav-link nav-link--active" href="./katalog.html" aria-current="page">Katalog</a>
+          <a class="nav-link" href="./tersimpan.html">Tersimpan</a>
+          <a class="nav-link" href="./safe-zone.html">Safe Zone COD</a>
+          <a class="nav-link" href="./chat.html">Pesan</a>
+        </nav>
+        <a class="btn btn--primary" href="./register.html">Daftar Akun</a>
+        <span class="avatar" title="Farrell Razaky">FR</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="safety-banner" role="note">
+    <div class="container safety-banner__inner">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span><strong>Tips Transaksi Aman:</strong> Gunakan tombol laporkan bila menemukan harga fiktif, barang terlarang, atau indikasi penipuan.</span>
+    </div>
+  </div>
+
+  <main class="container page-main">
+    <div class="catalog-head">
+      <div>
+        <h1 class="catalog-head__title">Katalog Barang &amp; Jasa Kampus</h1>
+        <p class="catalog-head__sub" id="result-summary">Menampilkan 10 barang aktif di Kampus Itenas Bandung</p>
+      </div>
+      <div class="catalog-head__controls">
+        <div class="state-switcher" role="group" aria-label="Pratinjau state tampilan">
+          <button class="state-btn" type="button" data-state="normal" aria-pressed="true">Normal</button>
+          <button class="state-btn" type="button" data-state="loading" aria-pressed="false">Loading</button>
+          <button class="state-btn" type="button" data-state="empty" aria-pressed="false">Empty</button>
+          <button class="state-btn" type="button" data-state="error" aria-pressed="false">Error</button>
+        </div>
+        <label class="sr-only" for="sort-select">Urutkan katalog</label>
+        <select class="sort-select" id="sort-select">
+          <option value="newest">Urutkan: Terbaru</option>
+          <option value="cheapest">Urutkan: Termurah</option>
+          <option value="expensive">Urutkan: Termahal</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="chip-bar" id="cat-bar" role="group" aria-label="Kategori utama"></div>
+    <div class="subchip-bar" id="subcat-bar" role="group" aria-label="Subkategori" hidden></div>
+
+    <div class="catalog-layout">
+      <div>
+        <div class="product-grid" id="product-grid"></div>
+
+        <div class="skeleton-grid" id="skeleton-grid" hidden aria-label="Memuat katalog">
+          <div class="skeleton-card"><div class="skeleton-block skeleton-media"></div><div class="skeleton-body"><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line skeleton-line--short"></div><div class="skeleton-block skeleton-line skeleton-line--price"></div></div></div>
+          <div class="skeleton-card"><div class="skeleton-block skeleton-media"></div><div class="skeleton-body"><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line skeleton-line--short"></div><div class="skeleton-block skeleton-line skeleton-line--price"></div></div></div>
+          <div class="skeleton-card"><div class="skeleton-block skeleton-media"></div><div class="skeleton-body"><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line skeleton-line--short"></div><div class="skeleton-block skeleton-line skeleton-line--price"></div></div></div>
+        </div>
+
+        <section class="state-panel" id="empty-panel" hidden>
+          <div class="state-panel__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+              <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2 class="state-panel__title">Hasil pencarian tidak ditemukan</h2>
+          <p class="state-panel__desc">Coba gunakan kata kunci lain, perlebar rentang harga, atau reset filter kategori dan Safe Zone.</p>
+          <div class="state-panel__actions">
+            <button class="btn btn--primary" type="button" id="empty-reset">Reset semua filter</button>
+          </div>
+        </section>
+
+        <section class="state-panel state-panel--error" id="error-panel" hidden>
+          <div class="state-panel__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2 class="state-panel__title">Gagal memuat katalog barang</h2>
+          <p class="state-panel__desc">Koneksi ke server kampus sedang terganggu. Periksa jaringan Anda lalu coba muat ulang.</p>
+          <div class="state-panel__actions">
+            <button class="btn btn--primary" type="button" id="retry-btn">Coba lagi</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="filter-sidebar" aria-label="Filter lanjutan">
+        <div class="filter-sidebar__head">
+          <h2 class="filter-sidebar__title">Filter lanjutan</h2>
+          <button class="text-link-btn" type="button" id="reset-filters">Reset</button>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-group__title">Ketersediaan</h3>
+          <label class="check-row">
+            <input type="checkbox" id="hide-sold">
+            Sembunyikan barang terjual
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-group__title">Rentang harga</h3>
+          <div class="price-inputs">
+            <input type="number" id="price-min" min="0" step="10000" placeholder="Min (Rp)" aria-label="Harga minimum">
+            <input type="number" id="price-max" min="0" step="10000" placeholder="Maks (Rp)" aria-label="Harga maksimum">
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-group__title">Kondisi barang</h3>
+          <label class="check-row"><input type="checkbox" name="cond" value="Baru"> Baru</label>
+          <label class="check-row"><input type="checkbox" name="cond" value="Seperti Baru"> Seperti Baru</label>
+          <label class="check-row"><input type="checkbox" name="cond" value="Bekas"> Bekas</label>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-group__title">Safe Zone kampus</h3>
+          <label class="check-row"><input type="checkbox" name="zone" value="24. Cafetaria"> 24. Cafetaria</label>
+          <label class="check-row"><input type="checkbox" name="zone" value="23. Masjid Itenas"> 23. Masjid Itenas</label>
+          <label class="check-row"><input type="checkbox" name="zone" value="22. Student Center"> 22. Student Center</label>
+          <label class="check-row"><input type="checkbox" name="zone" value="Lap. Basket & Futsal (sekitar Tribun)"> Lap. Basket &amp; Futsal</label>
+          <label class="check-row"><input type="checkbox" name="zone" value="9. UPT - Perpustakaan, Ruang Kuliah Umum (Sekitar Kandang Gajah)"> 9. UPT - Perpustakaan</label>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M3 6h18" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <strong>FJB Itenas</strong>
+        <span>Forum Jual Beli Kampus Institut Teknologi Nasional Bandung</span>
+      </div>
+      <div class="footer__links">
+        <a href="./tersimpan.html">Barang tersimpan</a>
+        <a href="./safe-zone.html">Safe Zone COD</a>
+        <a href="./chat.html">Pesan</a>
+        <span>© 2026 FJB Itenas</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="report-modal" aria-labelledby="report-title">
+    <div class="modal__header">
+      <div>
+        <h2 class="modal__title" id="report-title">Laporkan barang atau pengguna</h2>
+        <p class="modal__subtitle" id="report-target">Pilih alasan laporan untuk ditinjau admin FJB Itenas.</p>
+      </div>
+      <button class="btn btn--secondary btn--icon" type="button" id="close-report" aria-label="Tutup modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <form id="report-form">
+      <fieldset class="report-options">
+        <legend>Alasan laporan</legend>
+        <label class="report-option"><input type="radio" name="reason" value="Barang terlarang" checked> Barang terlarang di lingkungan kampus</label>
+        <label class="report-option"><input type="radio" name="reason" value="Harga fiktif"> Harga fiktif atau tidak masuk akal</label>
+        <label class="report-option"><input type="radio" name="reason" value="Dugaan penipuan"> Indikasi penipuan atau akun mencurigakan</label>
+        <label class="report-option"><input type="radio" name="reason" value="Salah kategori / spam"> Salah kategori atau spam</label>
+      </fieldset>
+      <div class="field">
+        <label for="report-detail">Keterangan tambahan (opsional)</label>
+        <textarea id="report-detail" placeholder="Jelaskan kronologi atau bukti singkat..."></textarea>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--secondary" type="button" id="cancel-report">Batal</button>
+        <button class="btn btn--danger" type="submit">Kirim laporan</button>
+      </div>
+      <p class="modal__status" id="report-status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./js/catalog-data.js"></script>
+  <script>
+    const gridEl = document.getElementById("product-grid");
+    const skeletonEl = document.getElementById("skeleton-grid");
+    const emptyEl = document.getElementById("empty-panel");
+    const errorEl = document.getElementById("error-panel");
+    const summaryEl = document.getElementById("result-summary");
+    const catBar = document.getElementById("cat-bar");
+    const subcatBar = document.getElementById("subcat-bar");
+    const toast = document.getElementById("toast");
+
+    let activeCategory = "Semua";
+    let activeSubcategory = "";
+    let viewState = "normal";
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2400);
+    }
+
+    function renderCategoryChips() {
+      const cats = Object.keys(window.FJB_SUBCATEGORIES);
+      catBar.innerHTML = cats.map((cat) =>
+        `<button class="cat-chip" type="button" data-cat="${cat}" aria-pressed="${cat === activeCategory}">${cat}</button>`
+      ).join("");
+      catBar.querySelectorAll("[data-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          activeSubcategory = "";
+          viewState = "normal";
+          syncStateButtons();
+          renderCategoryChips();
+          renderSubcategoryChips();
+          renderCatalog();
+        });
+      });
+    }
+
+    function renderSubcategoryChips() {
+      const subs = window.FJB_SUBCATEGORIES[activeCategory] || [];
+      if (subs.length === 0) {
+        subcatBar.hidden = true;
+        subcatBar.innerHTML = "";
+        return;
+      }
+      subcatBar.hidden = false;
+      subcatBar.innerHTML = `<span class="subchip-label">Subkategori:</span>` +
+        `<button class="cat-chip cat-chip--sub" type="button" data-sub="" aria-pressed="${activeSubcategory === ""}">Semua ${activeCategory}</button>` +
+        subs.map((s) =>
+          `<button class="cat-chip cat-chip--sub" type="button" data-sub="${s}" aria-pressed="${s === activeSubcategory}">${s}</button>`
+        ).join("");
+      subcatBar.querySelectorAll("[data-sub]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSubcategory = btn.dataset.sub;
+          renderSubcategoryChips();
+          renderCatalog();
+        });
+      });
+    }
+
+    function badgeClass(status) {
+      if (status === "Booking COD") return "product-card__badge product-card__badge--booking";
+      if (status === "Terjual") return "product-card__badge product-card__badge--sold";
+      return "product-card__badge";
+    }
+
+    function getFilteredProducts() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const hideSold = document.getElementById("hide-sold").checked;
+      const minP = Number(document.getElementById("price-min").value) || 0;
+      const maxP = Number(document.getElementById("price-max").value) || Infinity;
+      const conds = Array.from(document.querySelectorAll('input[name="cond"]:checked')).map((el) => el.value);
+      const zones = Array.from(document.querySelectorAll('input[name="zone"]:checked')).map((el) => el.value);
+      const sort = document.getElementById("sort-select").value;
+
+      const list = window.FJB_PRODUCTS.filter((p) => {
+        if (activeCategory !== "Semua" && p.category !== activeCategory) return false;
+        if (activeSubcategory && p.subcategory !== activeSubcategory) return false;
+        if (hideSold && p.status === "Terjual") return false;
+        if (p.price < minP || p.price > maxP) return false;
+        if (conds.length > 0 && !conds.includes(p.condition)) return false;
+        if (zones.length > 0 && !zones.includes(p.zone)) return false;
+        if (q && !(`${p.title} ${p.category} ${p.subcategory} ${p.seller} ${p.zone}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (sort === "cheapest") list.sort((a, b) => a.price - b.price);
+      else if (sort === "expensive") list.sort((a, b) => b.price - a.price);
+      else list.sort((a, b) => a.postedOrder - b.postedOrder);
+      return list;
+    }
+
+    function syncStateButtons() {
+      document.querySelectorAll(".state-btn").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.state === viewState));
+      });
+    }
+
+    function renderCatalog() {
+      gridEl.hidden = true;
+      skeletonEl.hidden = true;
+      emptyEl.hidden = true;
+      errorEl.hidden = true;
+
+      if (viewState === "loading") {
+        skeletonEl.hidden = false;
+        summaryEl.textContent = "Memuat daftar barang kampus...";
+        return;
+      }
+      if (viewState === "error") {
+        errorEl.hidden = false;
+        summaryEl.textContent = "Gagal memuat katalog";
+        return;
+      }
+      if (viewState === "empty") {
+        emptyEl.hidden = false;
+        summaryEl.textContent = "0 barang ditemukan";
+        return;
+      }
+
+      const items = getFilteredProducts();
+      summaryEl.textContent = `Menampilkan ${items.length} dari ${window.FJB_PRODUCTS.length} barang aktif di Kampus Itenas Bandung`;
+
+      if (items.length === 0) {
+        emptyEl.hidden = false;
+        return;
+      }
+
+      const savedIds = window.fjbGetSavedIds();
+      gridEl.hidden = false;
+      gridEl.innerHTML = items.map((p) => {
+        const isSaved = savedIds.includes(p.id);
+        return `<article class="product-card">
+          <div class="product-card__media">
+            <span class="${badgeClass(p.status)}">${p.status}</span>
+            <button class="save-icon-btn" type="button" data-save="${p.id}" aria-pressed="${isSaved}" aria-label="${isSaved ? "Hapus dari tersimpan" : "Simpan barang"}: ${p.title}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            ${window.FJB_ICONS[p.icon]}
+          </div>
+          <div class="product-card__body">
+            <div>
+              <h2 class="product-card__title"><a href="${p.href}">${p.title}</a></h2>
+              <p class="product-card__price ${p.status === "Terjual" ? "product-card__price--sold" : ""}">${window.fjbFormatRp(p.price)}</p>
+              <span class="product-card__cond">${p.condition}</span>
+            </div>
+            <div class="product-card__meta">
+              <div class="product-card__seller">
+                <span>${p.seller}</span>
+                <span class="product-card__zone">${p.zone}</span>
+              </div>
+              <button class="report-mini-btn" type="button" data-report="${p.title}" aria-label="Laporkan ${p.title}" title="Laporkan barang">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1v19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+
+      gridEl.querySelectorAll("[data-save]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const saved = window.fjbToggleSaved(btn.dataset.save);
+          btn.setAttribute("aria-pressed", String(saved));
+          showToast(saved ? "Barang disimpan ke Favorit." : "Barang dihapus dari Favorit.");
+        });
+      });
+
+      gridEl.querySelectorAll("[data-report]").forEach((btn) => {
+        btn.addEventListener("click", () => openReport(btn.dataset.report));
+      });
+    }
+
+    function resetAllFilters() {
+      activeCategory = "Semua";
+      activeSubcategory = "";
+      viewState = "normal";
+      document.getElementById("search-input").value = "";
+      document.getElementById("hide-sold").checked = false;
+      document.getElementById("price-min").value = "";
+      document.getElementById("price-max").value = "";
+      document.getElementById("sort-select").value = "newest";
+      document.querySelectorAll('input[name="cond"], input[name="zone"]').forEach((el) => { el.checked = false; });
+      syncStateButtons();
+      renderCategoryChips();
+      renderSubcategoryChips();
+      renderCatalog();
+    }
+
+    const reportModal = document.getElementById("report-modal");
+    const reportTarget = document.getElementById("report-target");
+    const reportStatus = document.getElementById("report-status");
+
+    function openReport(itemTitle) {
+      reportTarget.textContent = `Laporan untuk: ${itemTitle}`;
+      reportStatus.textContent = "";
+      document.getElementById("report-detail").value = "";
+      reportModal.showModal();
+    }
+
+    document.getElementById("close-report").addEventListener("click", () => reportModal.close());
+    document.getElementById("cancel-report").addEventListener("click", () => reportModal.close());
+    document.getElementById("report-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const reason = document.querySelector('input[name="reason"]:checked').value;
+      reportStatus.textContent = `Laporan "${reason}" dicatat untuk ditinjau admin FJB Itenas (mode pratinjau).`;
+    });
+
+    document.querySelectorAll(".state-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        viewState = btn.dataset.state;
+        syncStateButtons();
+        renderCatalog();
+      });
+    });
+
+    ["search-input", "price-min", "price-max"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => { viewState = "normal"; syncStateButtons(); renderCatalog(); });
+    });
+    ["hide-sold", "sort-select"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", () => { viewState = "normal"; syncStateButtons(); renderCatalog(); });
+    });
+    document.querySelectorAll('input[name="cond"], input[name="zone"]').forEach((el) => {
+      el.addEventListener("change", () => { viewState = "normal"; syncStateButtons(); renderCatalog(); });
+    });
+
+    document.getElementById("reset-filters").addEventListener("click", resetAllFilters);
+    document.getElementById("empty-reset").addEventListener("click", resetAllFilters);
+    document.getElementById("retry-btn").addEventListener("click", () => {
+      viewState = "normal";
+      syncStateButtons();
+      renderCatalog();
+    });
+
+    renderCategoryChips();
+    renderSubcategoryChips();
+    renderCatalog();
+  </script>
+</body>
+</html>

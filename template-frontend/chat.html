@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pesan Penjual: FJB Itenas</title>
+  <meta name="description" content="Halaman chat gaya Messenger untuk berdiskusi dan mengajukan jadwal COD dengan penjual terverifikasi di Kampus Itenas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/detail.css">
+  <link rel="stylesheet" href="./styles/chat.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__left">
+        <a class="brand" href="./detail-barang.html" aria-label="Beranda FJB Itenas">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 6h18M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand__text">FJB <span>Itenas</span></span>
+        </a>
+        <label class="search-bar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+            <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="sr-only">Cari barang di sekitar Itenas</span>
+          <input type="search" placeholder="Cari barang di sekitar Itenas...">
+        </label>
+      </div>
+      <div class="navbar__right">
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a class="nav-link" href="./detail-barang.html">Katalog</a>
+          <a class="nav-link" href="./safe-zone.html">Safe Zone COD</a>
+          <a class="nav-link nav-link--active" href="./chat.html" aria-current="page">Pesan</a>
+        </nav>
+        <a class="btn btn--primary" href="./detail-barang.html">+ Jual Barang</a>
+        <span class="avatar" title="Farrell Razaky">FR</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container chat-shell-wrap">
+    <div class="chat-shell" id="chat-shell">
+      <aside class="chat-sidebar" aria-label="Daftar percakapan">
+        <div class="sidebar-head">
+          <h1 class="sidebar-title">Pesan</h1>
+          <span class="sidebar-count" id="sidebar-count">4 chat</span>
+        </div>
+        <div class="sidebar-search">
+          <label class="sidebar-search__box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+              <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="sr-only">Cari percakapan</span>
+            <input type="search" id="thread-search" placeholder="Cari penjual atau barang...">
+          </label>
+        </div>
+        <div class="sidebar-filters" role="group" aria-label="Filter percakapan">
+          <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">Semua</button>
+          <button class="filter-chip" type="button" data-filter="cod" aria-pressed="false">Aktif COD</button>
+          <button class="filter-chip" type="button" data-filter="unread" aria-pressed="false">Belum dibaca</button>
+        </div>
+        <ul class="thread-list" id="thread-list"></ul>
+      </aside>
+
+      <section class="chat-main" aria-label="Ruang obrolan aktif">
+        <header class="chat-header">
+          <div class="chat-header__peer">
+            <button class="btn btn--secondary btn--icon back-threads-btn" type="button" id="back-threads" aria-label="Kembali ke daftar chat">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 12H5m7 7-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <span class="avatar" id="peer-avatar" aria-hidden="true">KS</span>
+            <div class="chat-header__meta">
+              <h2 class="chat-header__name" id="peer-name">Kirana Safitri</h2>
+              <span class="chat-header__sub" id="peer-sub">Mahasiswa Informatika, email terverifikasi</span>
+            </div>
+          </div>
+          <div class="chat-header__actions">
+            <a class="btn btn--secondary btn--compact" href="./safe-zone.html">Safe Zone</a>
+            <button class="btn btn--secondary btn--icon" type="button" id="toggle-info" aria-label="Tampilkan atau sembunyikan info percakapan" aria-pressed="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 16v-4M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="product-strip">
+          <div class="product-strip__left">
+            <div class="mini-thumb" id="strip-thumb" aria-hidden="true"></div>
+            <div class="product-strip__meta">
+              <span class="product-strip__title" id="strip-title">Jaket Overshirt Katun Ripstop Warna Olive</span>
+              <span class="product-strip__price" id="strip-price">Rp235.000</span>
+            </div>
+          </div>
+          <div class="product-strip__actions">
+            <a class="btn btn--secondary btn--compact" href="./detail-barang.html">Lihat barang</a>
+            <button class="btn btn--primary btn--compact" type="button" id="open-cod">Ajukan COD</button>
+          </div>
+        </div>
+
+        <div class="messages-area" id="messages-area" role="log" aria-live="polite"></div>
+
+        <div class="quick-replies" aria-label="Balasan cepat">
+          <button class="quick-reply" type="button" data-reply="Halo kak, barangnya masih tersedia?">Masih tersedia?</button>
+          <button class="quick-reply" type="button" data-reply="Bisa COD di kampus hari ini?">Bisa COD hari ini?</button>
+          <button class="quick-reply" type="button" data-reply="Apakah harganya masih bisa nego tipis di lokasi?">Bisa nego tipis?</button>
+          <button class="quick-reply" type="button" data-reply="Saya sudah di titik temu Safe Zone ya kak.">Sudah di titik temu</button>
+        </div>
+
+        <form class="composer" id="composer-form">
+          <button class="btn btn--secondary btn--icon" type="button" id="composer-cod" aria-label="Kirim jadwal COD" title="Kirim jadwal COD">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <label class="sr-only" for="msg-input">Tulis pesan</label>
+          <input class="composer__input" id="msg-input" type="text" placeholder="Tulis pesan ke Kirana Safitri..." autocomplete="off">
+          <button class="send-btn" type="submit" aria-label="Kirim pesan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4 20-7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M22 2 11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <aside class="chat-info" aria-label="Info barang dan penjual">
+        <div class="info-profile">
+          <span class="avatar avatar--lg" id="info-avatar" aria-hidden="true">KS</span>
+          <h2 class="info-profile__name" id="info-name">Kirana Safitri</h2>
+          <p class="info-profile__dept" id="info-dept">Mahasiswa Informatika</p>
+          <span class="verified-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Email Itenas terverifikasi
+          </span>
+          <div class="info-shortcuts">
+            <a class="btn btn--secondary btn--compact" href="./detail-barang.html">Detail</a>
+            <a class="btn btn--secondary btn--compact" href="./safe-zone.html">Peta COD</a>
+          </div>
+        </div>
+
+        <section class="info-section" aria-labelledby="info-item-heading">
+          <h3 class="info-section__title" id="info-item-heading">Ringkasan barang</h3>
+          <div class="info-product-preview" id="info-preview" aria-hidden="true"></div>
+          <p class="info-product-name" id="info-product-title">Jaket Overshirt Katun Ripstop Warna Olive</p>
+          <p class="info-product-price" id="info-product-price">Rp235.000</p>
+          <span class="status-pill" id="info-status">Tersedia</span>
+        </section>
+
+        <section class="info-section" aria-labelledby="info-cod-heading">
+          <h3 class="info-section__title" id="info-cod-heading">Detail pertemuan COD</h3>
+          <dl class="info-kv">
+            <div>
+              <dt>Safe Zone</dt>
+              <dd id="info-zone">24. Cafetaria</dd>
+            </div>
+            <div>
+              <dt>Jadwal</dt>
+              <dd id="info-schedule">28 Des 2026, 13:00 WIB</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd id="info-cod-state">Menunggu konfirmasi</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="info-section" aria-labelledby="info-safety-heading">
+          <h3 class="info-section__title" id="info-safety-heading">Tips aman FJB Itenas</h3>
+          <p class="info-safety">Selalu bertemu di salah satu dari lima Safe Zone resmi kampus. Periksa kondisi fisik barang sebelum membayar tunai dan hindari transfer di muka.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog class="modal" id="cod-modal" aria-labelledby="cod-modal-title">
+    <div class="modal__header">
+      <div>
+        <h2 class="modal__title" id="cod-modal-title">Kirim pengajuan COD ke chat</h2>
+        <p class="modal__subtitle">Jadwal yang dikirim akan muncul sebagai kartu transaksi di obrolan.</p>
+      </div>
+      <button class="btn btn--secondary btn--icon" type="button" id="close-cod" aria-label="Tutup modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <form id="cod-form">
+      <div class="field">
+        <label for="safe-zone">Pilih Safe Zone resmi Itenas</label>
+        <select id="safe-zone" required>
+          <option value="24. Cafetaria">24. Cafetaria (meja tengah dekat fotokopi)</option>
+          <option value="23. Masjid Itenas">23. Masjid Itenas (selasar arah Koperasi)</option>
+          <option value="22. Student Center">22. Student Center (teras dekat Kantin SC)</option>
+          <option value="Lap. Basket & Futsal (sekitar Tribun)">Lap. Basket &amp; Futsal (sekitar Tribun)</option>
+          <option value="9. UPT - Perpustakaan, Ruang Kuliah Umum (Sekitar Kandang Gajah)">9. UPT - Perpustakaan &amp; RKU (Sekitar Kandang Gajah)</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="cod-date">Tanggal pertemuan</label>
+          <input id="cod-date" type="date" value="2026-12-28" required>
+        </div>
+        <div class="field">
+          <label for="cod-time">Waktu pertemuan</label>
+          <input id="cod-time" type="time" value="13:00" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="cod-note">Catatan tambahan</label>
+        <textarea id="cod-note" placeholder="Ketemu di meja pojok komunal ya kak"></textarea>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--secondary" type="button" id="cancel-cod">Batal</button>
+        <button class="btn btn--primary" type="submit">Kirim ke obrolan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const icons = {
+      jacket: `<svg viewBox="0 0 280 220" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M98 22c14 14 70 14 84 0l26 8 44 48-34 30-26-26v116H88V82l-26 26-34-30 44-48 26-8Z" fill="var(--color-shirt-olive)"/><path d="M140 34v164" stroke="var(--color-shirt-stitch)" stroke-width="2" stroke-dasharray="6 5"/><rect x="98" y="92" width="32" height="36" rx="3" stroke="var(--color-shirt-stitch)" stroke-width="1.6"/><rect x="150" y="92" width="32" height="36" rx="3" stroke="var(--color-shirt-stitch)" stroke-width="1.6"/></svg>`,
+      camera: `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2v11Z" stroke="var(--color-ink-2)" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13" r="4" stroke="var(--color-accent)" stroke-width="1.8"/></svg>`,
+      book: `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="var(--color-muted)" stroke-width="1.7"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" stroke="var(--color-ink-2)" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7h7M9 11h5" stroke="var(--color-accent)" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+      hoodie: `<svg viewBox="0 0 280 220" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M96 26c14 14 74 14 88 0l26 8 42 46-32 28-24-24v114H84V84L60 108 28 80l42-46 26-8Z" fill="var(--color-ink-2)"/><path d="M140 38v160" stroke="var(--color-shirt-stitch)" stroke-width="2"/></svg>`
+    };
+
+    const threads = [
+      {
+        id: "kirana",
+        initials: "KS",
+        name: "Kirana Safitri",
+        dept: "Mahasiswa Informatika",
+        product: "Jaket Overshirt Katun Ripstop Warna Olive",
+        price: "Rp235.000",
+        status: "Tersedia",
+        zone: "24. Cafetaria",
+        schedule: "28 Des 2026, 13:00 WIB",
+        codState: "Menunggu konfirmasi",
+        activeCod: true,
+        unread: 0,
+        icon: "jacket",
+        time: "12:48",
+        messages: [
+          { from: "in", text: "Halo, Jaket Overshirt Katun Ripstop Warna Olive masih tersedia dan siap COD di kampus.", time: "12:40" },
+          { from: "out", text: "Halo kak, saya berminat. Bahan katun ripstop ukuran L masih aman tanpa cacat?", time: "12:43" },
+          { from: "in", text: "Masih baru belum pernah dipakai ke luar, boleh dicek langsung jahitan bartack dan kancingnya saat ketemu.", time: "12:45" },
+          {
+            from: "cod",
+            title: "Pengajuan jadwal COD",
+            zone: "24. Cafetaria",
+            schedule: "28 Des 2026, 13:00 WIB",
+            note: "Ketemu di meja tengah dekat fotokopi ya kak.",
+            state: "Menunggu konfirmasi",
+            ok: false
+          },
+          { from: "in", text: "Siap kak, jam 13.00 di meja tengah dekat fotokopi ya.", time: "12:48" }
+        ]
+      },
+      {
+        id: "fajar",
+        initials: "FN",
+        name: "Fajar Nugroho",
+        dept: "Mahasiswa Informatika",
+        product: "Kamera Mirrorless Sony A6000 Kit 16-50mm",
+        price: "Rp5.200.000",
+        status: "Tersedia",
+        zone: "9. UPT - Perpustakaan, Ruang Kuliah Umum (Sekitar Kandang Gajah)",
+        schedule: "29 Des 2026, 10:00 WIB",
+        codState: "Belum dijadwalkan",
+        activeCod: false,
+        unread: 1,
+        icon: "camera",
+        time: "11:20",
+        messages: [
+          { from: "out", text: "Pagi kak, Sony A6000 nya masih ada? Boleh tahu shutter count nya?", time: "11:12" },
+          { from: "in", text: "Masih ada kak. SC sekitar 8.200, sensor bersih bebas jamur. Boleh dicek langsung di Gazebo dekat gedung 9.", time: "11:20" }
+        ]
+      },
+      {
+        id: "raka",
+        initials: "RP",
+        name: "Raka Pratama",
+        dept: "Mahasiswa Teknik Sipil",
+        product: "Buku Kalkulus Purcell Edisi 9 Jilid 1 & 2",
+        price: "Rp85.000",
+        status: "Tersedia",
+        zone: "23. Masjid Itenas",
+        schedule: "Belum dijadwalkan",
+        codState: "Belum dijadwalkan",
+        activeCod: false,
+        unread: 0,
+        icon: "book",
+        time: "Kemarin",
+        messages: [
+          { from: "out", text: "Kak, buku Kalkulus Purcell nya lengkap jilid 1 dan 2?", time: "15:02" },
+          { from: "in", text: "Lengkap keduanya kak, coretan sangat minim. Bisa COD di selasar Masjid Itenas habis kuliah.", time: "15:18" }
+        ]
+      },
+      {
+        id: "alya",
+        initials: "AP",
+        name: "Alya Putri",
+        dept: "Mahasiswa Informatika",
+        product: "Jaket Himpunan HMIF Itenas Size L",
+        price: "Rp185.000",
+        status: "Booking COD",
+        zone: "22. Student Center",
+        schedule: "30 Des 2026, 15:00 WIB",
+        codState: "Disetujui penjual",
+        activeCod: true,
+        unread: 0,
+        icon: "hoodie",
+        time: "Senin",
+        messages: [
+          { from: "out", text: "Halo kak, jaket HMIF ukuran L bisa COD di Student Center?", time: "09:10" },
+          {
+            from: "cod",
+            title: "Jadwal COD disetujui",
+            zone: "22. Student Center",
+            schedule: "30 Des 2026, 15:00 WIB",
+            note: "Teras SC dekat Kantin SC.",
+            state: "Disetujui",
+            ok: true
+          },
+          { from: "in", text: "Oke deal di teras Student Center ya kak.", time: "09:24" }
+        ]
+      }
+    ];
+
+    let activeId = threads[0].id;
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    const shell = document.getElementById("chat-shell");
+    const threadListEl = document.getElementById("thread-list");
+    const sidebarCountEl = document.getElementById("sidebar-count");
+    const messagesEl = document.getElementById("messages-area");
+    const msgInput = document.getElementById("msg-input");
+
+    function getActiveThread() {
+      return threads.find((t) => t.id === activeId) || threads[0];
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function renderThreadList() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = threads.filter((t) => {
+        if (activeFilter === "cod" && !t.activeCod) return false;
+        if (activeFilter === "unread" && t.unread === 0) return false;
+        if (q && !(`${t.name} ${t.product}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      sidebarCountEl.textContent = `${filtered.length} chat`;
+      threadListEl.innerHTML = filtered.map((t) => {
+        const lastMsg = t.messages[t.messages.length - 1];
+        const snippet = lastMsg.from === "cod" ? `${lastMsg.title}: ${lastMsg.zone}` : lastMsg.text;
+        return `<li>
+          <button class="thread-item" type="button" data-thread="${t.id}" aria-current="${t.id === activeId}">
+            <span class="avatar" aria-hidden="true">${escapeHtml(t.initials)}</span>
+            <span class="thread-item__body">
+              <span class="thread-item__top">
+                <span class="thread-item__name">${escapeHtml(t.name)}</span>
+                <span class="thread-item__time">${escapeHtml(t.time)}</span>
+              </span>
+              <span class="thread-item__product">${escapeHtml(t.product)}</span>
+              <span class="thread-item__bottom">
+                <span class="thread-item__snippet">${escapeHtml(snippet)}</span>
+                ${t.unread > 0 ? `<span class="unread-badge" aria-label="${t.unread} pesan belum dibaca">${t.unread}</span>` : ""}
+              </span>
+            </span>
+          </button>
+        </li>`;
+      }).join("");
+
+      threadListEl.querySelectorAll("[data-thread]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeId = btn.dataset.thread;
+          const t = getActiveThread();
+          t.unread = 0;
+          shell.classList.remove("is-list-open");
+          renderAll();
+        });
+      });
+    }
+
+    function renderActiveChat() {
+      const t = getActiveThread();
+      document.getElementById("peer-avatar").textContent = t.initials;
+      document.getElementById("peer-name").textContent = t.name;
+      document.getElementById("peer-sub").textContent = `${t.dept}, email terverifikasi`;
+      document.getElementById("strip-thumb").innerHTML = icons[t.icon];
+      document.getElementById("strip-title").textContent = t.product;
+      document.getElementById("strip-price").textContent = t.price;
+      msgInput.placeholder = `Tulis pesan ke ${t.name}...`;
+
+      document.getElementById("info-avatar").textContent = t.initials;
+      document.getElementById("info-name").textContent = t.name;
+      document.getElementById("info-dept").textContent = t.dept;
+      document.getElementById("info-preview").innerHTML = icons[t.icon];
+      document.getElementById("info-product-title").textContent = t.product;
+      document.getElementById("info-product-price").textContent = t.price;
+      document.getElementById("info-status").textContent = t.status;
+      document.getElementById("info-zone").textContent = t.zone;
+      document.getElementById("info-schedule").textContent = t.schedule;
+      document.getElementById("info-cod-state").textContent = t.codState;
+
+      messagesEl.innerHTML = `<span class="date-divider">Hari ini</span>` + t.messages.map((m) => {
+        if (m.from === "cod") {
+          return `<div class="msg-row msg-row--out">
+            <div class="cod-bubble">
+              <div class="cod-bubble__head">
+                <span class="cod-bubble__title">${escapeHtml(m.title)}</span>
+                <span class="cod-bubble__status ${m.ok ? "cod-bubble__status--ok" : ""}">${escapeHtml(m.state)}</span>
+              </div>
+              <p class="cod-bubble__meta">
+                <span><strong>Safe Zone:</strong> ${escapeHtml(m.zone)}</span>
+                <span><strong>Jadwal:</strong> ${escapeHtml(m.schedule)}</span>
+              </p>
+              ${m.note ? `<p class="cod-bubble__note">${escapeHtml(m.note)}</p>` : ""}
+            </div>
+          </div>`;
+        }
+        if (m.from === "in") {
+          return `<div class="msg-row msg-row--in">
+            <span class="msg-avatar" aria-hidden="true">${escapeHtml(t.initials)}</span>
+            <div class="msg-group">
+              <div class="msg-bubble msg-bubble--in">${escapeHtml(m.text)}</div>
+              <span class="msg-time">${escapeHtml(m.time)}</span>
+            </div>
+          </div>`;
+        }
+        return `<div class="msg-row msg-row--out">
+          <div class="msg-bubble msg-bubble--out">${escapeHtml(m.text)}</div>
+          <span class="msg-time">${escapeHtml(m.time)} Terkirim</span>
+        </div>`;
+      }).join("");
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function renderAll() {
+      renderThreadList();
+      renderActiveChat();
+    }
+
+    function sendMessage(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      const t = getActiveThread();
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      t.messages.push({ from: "out", text: clean, time: `${hh}:${mm}` });
+      t.time = `${hh}:${mm}`;
+      msgInput.value = "";
+      renderAll();
+    }
+
+    document.getElementById("composer-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendMessage(msgInput.value);
+    });
+
+    document.querySelectorAll(".quick-reply").forEach((btn) => {
+      btn.addEventListener("click", () => sendMessage(btn.dataset.reply));
+    });
+
+    document.getElementById("thread-search").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderThreadList();
+    });
+
+    document.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        activeFilter = chip.dataset.filter;
+        document.querySelectorAll(".filter-chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+        renderThreadList();
+      });
+    });
+
+    document.getElementById("toggle-info").addEventListener("click", (e) => {
+      const hidden = shell.classList.toggle("is-info-hidden");
+      e.currentTarget.setAttribute("aria-pressed", String(!hidden));
+    });
+
+    document.getElementById("back-threads").addEventListener("click", () => {
+      shell.classList.add("is-list-open");
+    });
+
+    const codModal = document.getElementById("cod-modal");
+    const openCod = () => codModal.showModal();
+    document.getElementById("open-cod").addEventListener("click", openCod);
+    document.getElementById("composer-cod").addEventListener("click", openCod);
+    document.getElementById("close-cod").addEventListener("click", () => codModal.close());
+    document.getElementById("cancel-cod").addEventListener("click", () => codModal.close());
+
+    document.getElementById("cod-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const t = getActiveThread();
+      const zone = document.getElementById("safe-zone").value;
+      const date = document.getElementById("cod-date").value;
+      const time = document.getElementById("cod-time").value;
+      const note = document.getElementById("cod-note").value.trim();
+      const schedule = `${date}, ${time} WIB`;
+      t.zone = zone;
+      t.schedule = schedule;
+      t.codState = "Menunggu konfirmasi";
+      t.activeCod = true;
+      t.messages.push({
+        from: "cod",
+        title: "Pengajuan jadwal COD",
+        zone,
+        schedule,
+        note,
+        state: "Menunggu konfirmasi",
+        ok: false
+      });
+      t.time = "Baru saja";
+      document.getElementById("cod-note").value = "";
+      codModal.close();
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

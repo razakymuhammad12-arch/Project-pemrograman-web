@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safe Zone COD Kampus Itenas: FJB Itenas</title>
+  <meta name="description" content="Peta dan daftar 5 titik Safe Zone resmi untuk transaksi COD aman di Kampus Institut Teknologi Nasional Bandung.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/detail.css">
+  <link rel="stylesheet" href="./styles/safe-zone.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__left">
+        <a class="brand" href="./detail-barang.html" aria-label="Beranda FJB Itenas">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 6h18M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand__text">FJB <span>Itenas</span></span>
+        </a>
+        <label class="search-bar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+            <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="sr-only">Cari barang di sekitar Itenas</span>
+          <input type="search" placeholder="Cari barang di sekitar Itenas...">
+        </label>
+      </div>
+      <div class="navbar__right">
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a class="nav-link" href="./detail-barang.html">Katalog</a>
+          <a class="nav-link nav-link--active" href="./safe-zone.html" aria-current="page">Safe Zone COD</a>
+          <a class="nav-link" href="./chat.html">Pesan</a>
+        </nav>
+        <a class="btn btn--primary" href="./detail-barang.html">+ Jual Barang</a>
+        <span class="avatar" title="Farrell Razaky">FR</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="safety-banner" role="note">
+    <div class="container safety-banner__inner">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span><strong>Tips Transaksi Aman:</strong> Selalu lakukan COD di titik resmi kampus saat jam ramai dan periksa barang sebelum membayar.</span>
+    </div>
+  </div>
+
+  <main class="container page-main">
+    <div class="page-header">
+      <div>
+        <h1 class="page-header__title">Safe Zone COD Kampus Itenas</h1>
+        <p class="page-header__sub">Pilih salah satu dari lima titik temu resmi yang ramai dan mudah dikenali di lingkungan Institut Teknologi Nasional Bandung.</p>
+      </div>
+      <span class="zone-count-pill">5 titik resmi aktif</span>
+    </div>
+
+    <div class="safezone-grid">
+      <section class="map-card" aria-label="Denah Safe Zone Kampus Itenas">
+        <div class="map-frame">
+          <img class="map-frame__img" src="./assets/denah-itenas.png" width="1500" height="1537" alt="Denah resmi lingkungan Kampus Itenas Bandung dengan penanda lima titik Safe Zone COD">
+
+          <button class="map-pin map-pin--1" type="button" data-zone="1" aria-pressed="true" aria-label="Titik 1: 24. Cafetaria">1</button>
+          <button class="map-pin map-pin--2" type="button" data-zone="2" aria-pressed="false" aria-label="Titik 2: 23. Masjid Itenas">2</button>
+          <button class="map-pin map-pin--3" type="button" data-zone="3" aria-pressed="false" aria-label="Titik 3: 22. Student Center">3</button>
+          <button class="map-pin map-pin--4" type="button" data-zone="4" aria-pressed="false" aria-label="Titik 4: Lap. Basket dan Futsal sekitar Tribun">4</button>
+          <button class="map-pin map-pin--5" type="button" data-zone="5" aria-pressed="false" aria-label="Titik 5: 9. UPT Perpustakaan dan Ruang Kuliah Umum sekitar Kandang Gajah">5</button>
+        </div>
+        <p class="map-caption">
+          <span><strong>Aktif:</strong> <span id="active-pin-label">1. 24. Cafetaria</span></span>
+          <span>Klik nomor titik pada denah untuk melihat detail lokasi. Sumber: map.itenas.ac.id</span>
+        </p>
+      </section>
+
+      <aside class="zone-panel" aria-label="Daftar deskripsi lokasi Safe Zone">
+        <ul class="zone-list">
+          <li>
+            <button class="zone-card" type="button" data-zone="1" aria-pressed="true">
+              <span class="zone-card__num" aria-hidden="true">1</span>
+              <span class="zone-card__body">
+                <span class="zone-card__head">
+                  <h2 class="zone-card__title">24. Cafetaria</h2>
+                  <span class="zone-card__tag">Paling ramai</span>
+                </span>
+                <p class="zone-card__desc">Area makan di tengah kampus dekat Toko ATK &amp; Fotocopy. Nyaman untuk mengecek barang elektronik, buku, atau pakaian di meja yang luas.</p>
+                <dl class="zone-card__meta">
+                  <div>
+                    <dt>Jam ramai</dt>
+                    <dd>08.00 sampai 16.30 WIB</dd>
+                  </div>
+                  <div>
+                    <dt>Patokan temu</dt>
+                    <dd>Meja tengah dekat fotokopi</dd>
+                  </div>
+                </dl>
+              </span>
+            </button>
+          </li>
+
+          <li>
+            <button class="zone-card" type="button" data-zone="2" aria-pressed="false">
+              <span class="zone-card__num" aria-hidden="true">2</span>
+              <span class="zone-card__body">
+                <span class="zone-card__head">
+                  <h2 class="zone-card__title">23. Masjid Itenas</h2>
+                  <span class="zone-card__tag">Tenang &amp; tertib</span>
+                </span>
+                <p class="zone-card__desc">Berada di sisi selatan bersebelahan dengan Koperasi dan Gedung Serba Guna. Cocok untuk serah terima singkat sebelum atau sesudah waktu kuliah.</p>
+                <dl class="zone-card__meta">
+                  <div>
+                    <dt>Jam ramai</dt>
+                    <dd>09.00 sampai 18.00 WIB</dd>
+                  </div>
+                  <div>
+                    <dt>Patokan temu</dt>
+                    <dd>Selasar luar arah Koperasi</dd>
+                  </div>
+                </dl>
+              </span>
+            </button>
+          </li>
+
+          <li>
+            <button class="zone-card" type="button" data-zone="3" aria-pressed="false">
+              <span class="zone-card__num" aria-hidden="true">3</span>
+              <span class="zone-card__body">
+                <span class="zone-card__head">
+                  <h2 class="zone-card__title">22. Student Center</h2>
+                  <span class="zone-card__tag">Area UKM</span>
+                </span>
+                <p class="zone-card__desc">Pusat kegiatan mahasiswa yang terhubung dengan Kantin SC dan gedung desain. Strategis untuk transaksi antar mahasiswa dari area timur kampus.</p>
+                <dl class="zone-card__meta">
+                  <div>
+                    <dt>Jam ramai</dt>
+                    <dd>09.00 sampai 17.30 WIB</dd>
+                  </div>
+                  <div>
+                    <dt>Patokan temu</dt>
+                    <dd>Teras SC dekat Kantin SC</dd>
+                  </div>
+                </dl>
+              </span>
+            </button>
+          </li>
+
+          <li>
+            <button class="zone-card" type="button" data-zone="4" aria-pressed="false">
+              <span class="zone-card__num" aria-hidden="true">4</span>
+              <span class="zone-card__body">
+                <span class="zone-card__head">
+                  <h2 class="zone-card__title">Lap. Basket &amp; Futsal (sekitar Tribun)</h2>
+                  <span class="zone-card__tag">Area terbuka</span>
+                </span>
+                <p class="zone-card__desc">Ruang terbuka di bagian utara dekat jalur masuk motor dan Pos Satpam. Praktis untuk COD barang berukuran besar seperti meja belajar atau alat studio.</p>
+                <dl class="zone-card__meta">
+                  <div>
+                    <dt>Jam ramai</dt>
+                    <dd>10.00 sampai 17.00 WIB</dd>
+                  </div>
+                  <div>
+                    <dt>Patokan temu</dt>
+                    <dd>Bangku tribun sisi lapangan</dd>
+                  </div>
+                </dl>
+              </span>
+            </button>
+          </li>
+
+          <li>
+            <button class="zone-card" type="button" data-zone="5" aria-pressed="false">
+              <span class="zone-card__num" aria-hidden="true">5</span>
+              <span class="zone-card__body">
+                <span class="zone-card__head">
+                  <h2 class="zone-card__title">9. UPT - Perpustakaan, Ruang Kuliah Umum (Sekitar Kandang Gajah)</h2>
+                  <span class="zone-card__tag">Teduh &amp; fokus</span>
+                </span>
+                <p class="zone-card__desc">Terletak tepat di samping Areal Gazebo dan jalur ruang kuliah umum. Ideal untuk mengecek buku modul, kalkulator, serta perangkat laptop dengan tenang.</p>
+                <dl class="zone-card__meta">
+                  <div>
+                    <dt>Jam ramai</dt>
+                    <dd>08.30 sampai 16.00 WIB</dd>
+                  </div>
+                  <div>
+                    <dt>Patokan temu</dt>
+                    <dd>Areal Gazebo sisi barat gedung 9</dd>
+                  </div>
+                </dl>
+              </span>
+            </button>
+          </li>
+        </ul>
+
+        <section class="rules-card" aria-labelledby="rules-heading">
+          <h2 class="rules-card__title" id="rules-heading">Aturan singkat COD aman</h2>
+          <ol class="rules-list">
+            <li>Datang sesuai jam ramai kampus dan hindari titik sepi setelah matahari terbenam.</li>
+            <li>Periksa kondisi fisik, fungsi, serta kelengkapan barang sebelum melakukan pembayaran.</li>
+            <li>Jangan transfer uang di muka sebelum barang diterima langsung di lokasi.</li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M3 6h18" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <strong>FJB Itenas</strong>
+        <span>Forum Jual Beli Kampus Institut Teknologi Nasional Bandung</span>
+      </div>
+      <div class="footer__links">
+        <a href="./detail-barang.html">Detail barang</a>
+        <a href="./safe-zone.html">Safe Zone COD</a>
+        <span>© 2026 FJB Itenas</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const zoneNames = {
+      "1": "1. 24. Cafetaria",
+      "2": "2. 23. Masjid Itenas",
+      "3": "3. 22. Student Center",
+      "4": "4. Lap. Basket & Futsal (sekitar Tribun)",
+      "5": "5. 9. UPT - Perpustakaan, Ruang Kuliah Umum (Sekitar Kandang Gajah)"
+    };
+
+    const pins = Array.from(document.querySelectorAll(".map-pin"));
+    const cards = Array.from(document.querySelectorAll(".zone-card"));
+    const activeLabel = document.getElementById("active-pin-label");
+
+    function selectZone(id, focusCard = false) {
+      pins.forEach((pin) => {
+        pin.setAttribute("aria-pressed", String(pin.dataset.zone === id));
+      });
+      cards.forEach((card) => {
+        const isMatch = card.dataset.zone === id;
+        card.setAttribute("aria-pressed", String(isMatch));
+        if (isMatch && focusCard) {
+          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+      activeLabel.textContent = zoneNames[id] || zoneNames["1"];
+    }
+
+    pins.forEach((pin) => {
+      pin.addEventListener("click", () => selectZone(pin.dataset.zone, true));
+    });
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => selectZone(card.dataset.zone, false));
+    });
+  </script>
+</body>
+</html>

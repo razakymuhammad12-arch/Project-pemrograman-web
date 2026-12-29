@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barang Tersimpan: FJB Itenas</title>
+  <meta name="description" content="Daftar barang favorit yang Anda simpan di FJB Itenas untuk memudahkan pengajuan transaksi COD di kampus.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/detail.css">
+  <link rel="stylesheet" href="./styles/katalog.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__left">
+        <a class="brand" href="./katalog.html" aria-label="Beranda FJB Itenas">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 6h18M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand__text">FJB <span>Itenas</span></span>
+        </a>
+      </div>
+      <div class="navbar__right">
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a class="nav-link" href="./katalog.html">Katalog</a>
+          <a class="nav-link nav-link--active" href="./tersimpan.html" aria-current="page">Tersimpan</a>
+          <a class="nav-link" href="./safe-zone.html">Safe Zone COD</a>
+          <a class="nav-link" href="./chat.html">Pesan</a>
+        </nav>
+        <a class="btn btn--primary" href="./katalog.html">Jelajahi katalog</a>
+        <span class="avatar" title="Farrell Razaky">FR</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div class="catalog-head">
+      <div>
+        <h1 class="catalog-head__title">Barang Tersimpan</h1>
+        <p class="catalog-head__sub" id="saved-summary">Daftar barang favorit yang Anda tandai di FJB Itenas.</p>
+      </div>
+      <button class="btn btn--secondary" type="button" id="clear-saved">Kosongkan daftar</button>
+    </div>
+
+    <div class="product-grid product-grid--wide" id="saved-grid"></div>
+
+    <section class="state-panel" id="saved-empty" hidden>
+      <div class="state-panel__icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="state-panel__title">Belum ada barang tersimpan</h2>
+      <p class="state-panel__desc">Tekan ikon simpan pada kartu atau halaman detail barang agar mudah ditemukan kembali saat ingin COD.</p>
+      <div class="state-panel__actions">
+        <a class="btn btn--primary" href="./katalog.html">Jelajahi katalog</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M3 6h18" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <strong>FJB Itenas</strong>
+        <span>Forum Jual Beli Kampus Institut Teknologi Nasional Bandung</span>
+      </div>
+      <div class="footer__links">
+        <a href="./katalog.html">Katalog</a>
+        <a href="./safe-zone.html">Safe Zone COD</a>
+        <a href="./chat.html">Pesan</a>
+        <span>© 2026 FJB Itenas</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./js/catalog-data.js"></script>
+  <script>
+    const gridEl = document.getElementById("saved-grid");
+    const emptyEl = document.getElementById("saved-empty");
+    const summaryEl = document.getElementById("saved-summary");
+    const clearBtn = document.getElementById("clear-saved");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2200);
+    }
+
+    function renderSaved() {
+      const savedIds = window.fjbGetSavedIds();
+      const items = window.FJB_PRODUCTS.filter((p) => savedIds.includes(p.id));
+      summaryEl.textContent = `${items.length} barang tersimpan untuk transaksi COD berikutnya`;
+      clearBtn.hidden = items.length === 0;
+
+      if (items.length === 0) {
+        gridEl.hidden = true;
+        emptyEl.hidden = false;
+        return;
+      }
+
+      emptyEl.hidden = true;
+      gridEl.hidden = false;
+      gridEl.innerHTML = items.map((p) => {
+        const cls = p.status === "Booking COD"
+          ? "product-card__badge product-card__badge--booking"
+          : (p.status === "Terjual" ? "product-card__badge product-card__badge--sold" : "product-card__badge");
+        return `<article class="product-card">
+          <div class="product-card__media">
+            <span class="${cls}">${p.status}</span>
+            <button class="save-icon-btn" type="button" data-remove="${p.id}" aria-pressed="true" aria-label="Hapus dari tersimpan: ${p.title}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            ${window.FJB_ICONS[p.icon]}
+          </div>
+          <div class="product-card__body">
+            <div>
+              <h2 class="product-card__title"><a href="${p.href}">${p.title}</a></h2>
+              <p class="product-card__price">${window.fjbFormatRp(p.price)}</p>
+              <span class="product-card__cond">${p.condition}</span>
+            </div>
+            <div class="product-card__meta">
+              <div class="product-card__seller">
+                <span>${p.seller}</span>
+                <span class="product-card__zone">${p.zone}</span>
+              </div>
+              <a class="text-link-btn" href="./chat.html">Chat</a>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+
+      gridEl.querySelectorAll("[data-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          window.fjbToggleSaved(btn.dataset.remove);
+          showToast("Barang dihapus dari daftar tersimpan.");
+          renderSaved();
+        });
+      });
+    }
+
+    clearBtn.addEventListener("click", () => {
+      window.fjbSaveIds([]);
+      showToast("Semua barang tersimpan telah dikosongkan.");
+      renderSaved();
+    });
+
+    renderSaved();
+  </script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Akun Kampus: FJB Itenas</title>
+  <meta name="description" content="Pendaftaran akun FJB Itenas dengan verifikasi jurusan, NRP, dan email resmi Institut Teknologi Nasional Bandung.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/detail.css">
+  <link rel="stylesheet" href="./styles/register.css">
+</head>
+<body>
+  <div class="auth-layout">
+    <aside class="brand-panel" aria-label="Informasi ekosistem FJB Itenas">
+      <div class="brand-panel__top">
+        <div class="brand-panel__brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 6h18M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-panel__word">FJB <span>Itenas</span></span>
+        </div>
+        <span class="brand-panel__tag">Kampus Itenas Bandung</span>
+      </div>
+
+      <div class="brand-panel__hero">
+        <div class="campus-preview" aria-hidden="true">
+          <svg viewBox="0 0 560 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 120H560" stroke="var(--color-brand-line)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <rect x="28" y="64" width="64" height="56" rx="4" fill="var(--color-brand-card)" stroke="var(--color-muted)"/>
+            <rect x="40" y="76" width="12" height="10" rx="1" fill="var(--color-brand-accent)" fill-opacity="0.7"/>
+            <rect x="64" y="76" width="12" height="10" rx="1" fill="var(--color-brand-ink-soft)" fill-opacity="0.4"/>
+            <rect x="40" y="96" width="12" height="10" rx="1" fill="var(--color-brand-ink-soft)" fill-opacity="0.4"/>
+            <rect x="64" y="96" width="12" height="10" rx="1" fill="var(--color-brand-accent)" fill-opacity="0.5"/>
+            <rect x="112" y="34" width="110" height="86" rx="6" fill="var(--color-brand-mid)" stroke="var(--color-brand-accent)" stroke-width="1.5" stroke-opacity="0.7"/>
+            <polygon points="104,36 167,10 230,36" fill="var(--color-accent)" fill-opacity="0.25" stroke="var(--color-brand-accent)" stroke-width="1.5"/>
+            <rect x="132" y="52" width="16" height="14" rx="2" fill="var(--color-brand-window)" fill-opacity="0.75"/>
+            <rect x="159" y="52" width="16" height="14" rx="2" fill="var(--color-brand-window)" fill-opacity="0.75"/>
+            <rect x="186" y="52" width="16" height="14" rx="2" fill="var(--color-brand-ink-soft)" fill-opacity="0.35"/>
+            <rect x="154" y="88" width="26" height="32" rx="3" fill="var(--color-accent)" fill-opacity="0.65"/>
+            <rect x="242" y="52" width="84" height="68" rx="4" fill="var(--color-brand-card)" stroke="var(--color-muted)"/>
+            <rect x="256" y="66" width="56" height="6" rx="3" fill="var(--color-brand-ink-soft)" fill-opacity="0.45"/>
+            <rect x="256" y="82" width="56" height="6" rx="3" fill="var(--color-brand-ink-soft)" fill-opacity="0.45"/>
+            <rect x="256" y="98" width="38" height="6" rx="3" fill="var(--color-brand-ok)" fill-opacity="0.65"/>
+            <rect x="348" y="42" width="96" height="78" rx="5" fill="var(--color-brand-mid)" stroke="var(--color-muted)"/>
+            <rect x="364" y="58" width="18" height="18" rx="2" fill="var(--color-brand-ok)" fill-opacity="0.45"/>
+            <rect x="392" y="58" width="36" height="18" rx="2" fill="var(--color-brand-ink-soft)" fill-opacity="0.3"/>
+            <rect x="364" y="86" width="64" height="12" rx="2" fill="var(--color-brand-accent)" fill-opacity="0.35"/>
+            <rect x="464" y="70" width="68" height="50" rx="4" fill="var(--color-brand-card)" stroke="var(--color-muted)"/>
+            <circle cx="498" cy="48" r="14" fill="var(--color-accent)" fill-opacity="0.22" stroke="var(--color-brand-accent)" stroke-width="1.5"/>
+            <circle cx="498" cy="48" r="5" fill="var(--color-brand-accent)"/>
+            <path d="M498 62V70" stroke="var(--color-brand-accent)" stroke-width="1.5" stroke-dasharray="2 2"/>
+          </svg>
+          <dl class="campus-stats">
+            <div>
+              <dd>5 Titik</dd>
+              <dt>Safe Zone COD</dt>
+            </div>
+            <div>
+              <dd>14 Prodi</dd>
+              <dt>Mahasiswa Itenas</dt>
+            </div>
+            <div>
+              <dd>100%</dd>
+              <dt>Email Terverifikasi</dt>
+            </div>
+          </dl>
+        </div>
+
+        <div class="brand-accent-bar" aria-hidden="true"></div>
+        <h2 class="brand-panel__title">Forum Jual Beli Itenas</h2>
+        <p class="brand-panel__sub">Transaksi aman khusus mahasiswa, dosen, dan civitas akademika Itenas dengan sistem Trust-Based COD.</p>
+
+        <ul class="trust-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" stroke="var(--color-brand-accent)" stroke-width="2" stroke-linejoin="round"/>
+              <path d="m9 12 2 2 4-4" stroke="var(--color-brand-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Wajib email resmi @mhs.itenas.ac.id atau @itenas.ac.id
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z" stroke="var(--color-brand-accent)" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="12" cy="10" r="3" stroke="var(--color-brand-accent)" stroke-width="2"/>
+            </svg>
+            COD di Safe Zone: Cafetaria, Masjid, Student Center, Perpustakaan
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" stroke="var(--color-brand-ok)" stroke-width="2"/>
+              <path d="m9 12 2 2 4-4" stroke="var(--color-brand-ok)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Verifikasi jurusan dan NRP untuk badge mahasiswa aktif
+          </li>
+        </ul>
+      </div>
+
+      <p class="brand-panel__foot">© 2026 FJB Itenas, Jl. PH.H. Mustofa No. 23, Bandung</p>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="register-card">
+        <div class="register-card__logo">
+          <a class="brand" href="./detail-barang.html" aria-label="Beranda FJB Itenas">
+            <span class="brand__mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 6h18M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="brand__text">FJB <span>Itenas</span></span>
+          </a>
+        </div>
+
+        <h1 class="register-card__title">Daftar Akun FJB Itenas</h1>
+        <p class="register-card__sub">Lengkapi identitas kampus untuk mulai transaksi COD terpercaya.</p>
+
+        <form class="auth-form" id="register-form" novalidate>
+          <div class="auth-field">
+            <label for="fullname">Nama lengkap</label>
+            <div class="input-wrap" id="wrap-fullname">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <input id="fullname" name="fullname" type="text" placeholder="Contoh: Farrell Razaky" autocomplete="name" required>
+            </div>
+            <p class="helper-error" id="err-fullname" hidden></p>
+          </div>
+
+          <fieldset class="seg-group">
+            <legend>Peran kampus</legend>
+            <div class="seg-track">
+              <div class="seg-option">
+                <input type="radio" name="role" id="role-mhs" value="mahasiswa" checked>
+                <label for="role-mhs">Mahasiswa</label>
+              </div>
+              <div class="seg-option">
+                <input type="radio" name="role" id="role-dosen" value="dosen">
+                <label for="role-dosen">Dosen</label>
+              </div>
+              <div class="seg-option">
+                <input type="radio" name="role" id="role-staf" value="staf">
+                <label for="role-staf">Staf Kampus</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="academic-row" id="academic-section">
+            <div class="auth-field">
+              <label for="jurusan">Jurusan</label>
+              <div class="input-wrap" id="wrap-jurusan">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M22 10 12 5 2 10l10 5 10-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <select id="jurusan" name="jurusan" required>
+                  <option value="">Pilih jurusan</option>
+                  <option value="Informatika">Informatika</option>
+                  <option value="Sistem Informasi">Sistem Informasi</option>
+                  <option value="Teknik Elektro">Teknik Elektro</option>
+                  <option value="Teknik Mesin">Teknik Mesin</option>
+                  <option value="Teknik Industri">Teknik Industri</option>
+                  <option value="Teknik Sipil">Teknik Sipil</option>
+                  <option value="Teknik Lingkungan">Teknik Lingkungan</option>
+                  <option value="Teknik Kimia">Teknik Kimia</option>
+                  <option value="Teknik Geodesi">Teknik Geodesi</option>
+                  <option value="Perencanaan Wilayah dan Kota">Perencanaan Wilayah &amp; Kota</option>
+                  <option value="Arsitektur">Arsitektur</option>
+                  <option value="Desain Interior">Desain Interior</option>
+                  <option value="Desain Produk">Desain Produk</option>
+                  <option value="Desain Komunikasi Visual">Desain Komunikasi Visual</option>
+                </select>
+              </div>
+              <p class="helper-error" id="err-jurusan" hidden></p>
+            </div>
+
+            <div class="auth-field">
+              <label for="nrp">NRP</label>
+              <div class="input-wrap" id="wrap-nrp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M7 10h6M7 14h4M16 12h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <input id="nrp" name="nrp" type="text" inputmode="numeric" maxlength="12" placeholder="152023001" required>
+              </div>
+              <p class="helper-error" id="err-nrp" hidden></p>
+            </div>
+          </div>
+          <p class="helper-muted" id="academic-hint">Jurusan dan NRP digunakan untuk memverifikasi status mahasiswa aktif Itenas.</p>
+
+          <div class="auth-field">
+            <label for="email">Email resmi Itenas</label>
+            <div class="input-wrap" id="wrap-email">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="m22 6-10 7L2 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <input id="email" name="email" type="email" placeholder="nama@mhs.itenas.ac.id" autocomplete="email" required>
+            </div>
+            <p class="helper-info">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 16v-4M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Wajib menggunakan domain @mhs.itenas.ac.id atau @itenas.ac.id
+            </p>
+            <p class="helper-error" id="err-email" hidden></p>
+          </div>
+
+          <div class="pw-row">
+            <div class="auth-field">
+              <label for="password">Password</label>
+              <div class="input-wrap" id="wrap-password">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <input id="password" name="password" type="password" placeholder="Min. 8 karakter" autocomplete="new-password" required>
+                <button class="toggle-pw" type="button" data-toggle="password" aria-label="Tampilkan password">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12Z" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="helper-error" id="err-password" hidden></p>
+            </div>
+
+            <div class="auth-field">
+              <label for="confirm-password">Konfirmasi password</label>
+              <div class="input-wrap" id="wrap-confirm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <input id="confirm-password" name="confirmPassword" type="password" placeholder="Ulangi password" autocomplete="new-password" required>
+                <button class="toggle-pw" type="button" data-toggle="confirm-password" aria-label="Tampilkan konfirmasi password">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12Z" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="helper-error" id="err-confirm" hidden></p>
+            </div>
+          </div>
+
+          <button class="btn btn--primary submit-btn" type="submit">Daftar &amp; Kirim Verifikasi</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <p class="switch-row">Sudah punya akun kampus? <a href="./detail-barang.html">Masuk di sini</a></p>
+      </div>
+
+      <p class="security-foot">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        Akses terbatas untuk civitas akademika Institut Teknologi Nasional Bandung
+      </p>
+    </main>
+  </div>
+
+  <script>
+    const form = document.getElementById("register-form");
+    const roleInputs = Array.from(document.querySelectorAll('input[name="role"]'));
+    const academicSection = document.getElementById("academic-section");
+    const academicHint = document.getElementById("academic-hint");
+    const emailInput = document.getElementById("email");
+    const nrpInput = document.getElementById("nrp");
+    const jurusanSelect = document.getElementById("jurusan");
+    const formStatus = document.getElementById("form-status");
+
+    function updateRoleUI() {
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const isMhs = role === "mahasiswa";
+      academicSection.hidden = !isMhs;
+      jurusanSelect.required = isMhs;
+      nrpInput.required = isMhs;
+      if (isMhs) {
+        emailInput.placeholder = "nama@mhs.itenas.ac.id";
+        academicHint.textContent = "Jurusan dan NRP digunakan untuk memverifikasi status mahasiswa aktif Itenas.";
+      } else {
+        emailInput.placeholder = "nama@itenas.ac.id";
+        academicHint.textContent = "Akun dosen dan staf diverifikasi melalui email resmi @itenas.ac.id.";
+      }
+      clearError("jurusan");
+      clearError("nrp");
+    }
+
+    roleInputs.forEach((radio) => radio.addEventListener("change", updateRoleUI));
+
+    nrpInput.addEventListener("input", () => {
+      nrpInput.value = nrpInput.value.replace(/\D/g, "");
+    });
+
+    document.querySelectorAll("[data-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.toggle);
+        const show = target.type === "password";
+        target.type = show ? "text" : "password";
+        btn.setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+      });
+    });
+
+    function setError(key, msg) {
+      const wrap = document.getElementById(`wrap-${key}`);
+      const err = document.getElementById(`err-${key}`);
+      if (wrap) wrap.classList.add("is-invalid");
+      if (err) {
+        err.textContent = msg;
+        err.hidden = false;
+      }
+    }
+
+    function clearError(key) {
+      const wrap = document.getElementById(`wrap-${key}`);
+      const err = document.getElementById(`err-${key}`);
+      if (wrap) wrap.classList.remove("is-invalid");
+      if (err) {
+        err.textContent = "";
+        err.hidden = true;
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formStatus.hidden = true;
+      ["fullname", "jurusan", "nrp", "email", "password", "confirm"].forEach(clearError);
+
+      const fullname = document.getElementById("fullname").value.trim();
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const jurusan = jurusanSelect.value;
+      const nrp = nrpInput.value.trim();
+      const email = emailInput.value.trim().toLowerCase();
+      const pw = document.getElementById("password").value;
+      const cpw = document.getElementById("confirm-password").value;
+
+      let valid = true;
+      if (fullname.length < 3) {
+        setError("fullname", "Nama lengkap minimal 3 karakter.");
+        valid = false;
+      }
+      if (role === "mahasiswa") {
+        if (!jurusan) {
+          setError("jurusan", "Pilih jurusan Anda.");
+          valid = false;
+        }
+        if (!/^\d{9,12}$/.test(nrp)) {
+          setError("nrp", "NRP harus berupa 9 sampai 12 digit angka.");
+          valid = false;
+        }
+      }
+      const validDomain = email.endsWith("@mhs.itenas.ac.id") || email.endsWith("@itenas.ac.id");
+      if (!email || !validDomain) {
+        setError("email", "Gunakan email resmi @mhs.itenas.ac.id atau @itenas.ac.id.");
+        valid = false;
+      }
+      if (pw.length < 8) {
+        setError("password", "Password minimal 8 karakter.");
+        valid = false;
+      }
+      if (cpw !== pw || !cpw) {
+        setError("confirm", "Konfirmasi password tidak cocok.");
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      const info = role === "mahasiswa"
+        ? `Mahasiswa ${jurusan} (NRP ${nrp})`
+        : (role === "dosen" ? "Dosen Itenas" : "Staf Kampus Itenas");
+      formStatus.textContent = `Data valid untuk ${info}. Kode verifikasi siap dikirim ke ${email} (mode pratinjau).`;
+      formStatus.hidden = false;
+    });
+  </script>
+</body>
+</html>
