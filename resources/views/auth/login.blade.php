@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -115,7 +116,10 @@
                 <!-- PASSWORD -->
                 <div class="password-heading">
                     <label for="password">Password</label>
-                    <a href="#">Lupa password?</a>
+
+                    <a href="{{ route('forgot-password.preview') }}">
+                        Lupa password?
+                    </a>
                 </div>
 
                 <div class="form-group">
@@ -171,3 +175,4 @@
 
 </body>
 </html>
+```

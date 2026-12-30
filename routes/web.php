@@ -29,6 +29,10 @@ Route::middleware('guest')->group(function () {
         return view('auth.verify');
     })->name('verify.preview');
 });
+// Halaman Lupa Password
+Route::get('/lupa-password', function () {
+    return view('auth.forgot-password');
+})->name('forgot-password.preview');
 
 // Homepage setelah login
 Route::get('/home', function () {
