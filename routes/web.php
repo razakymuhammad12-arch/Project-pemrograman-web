@@ -40,6 +40,11 @@ Route::get('/home', function () {
     return view('home');
 })->name('home');
 
+// Halaman Pengaturan Akun
+Route::get('/pengaturan-akun', function () {
+    return view('akun.pengaturan');
+})->middleware('auth')->name('akun.pengaturan');
+
 // Halaman Detail Produk
 Route::get('/detail-produk', function () {
     return view('produk.detail');
