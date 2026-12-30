@@ -390,3 +390,24 @@ body {
         font-size: 17px;
     }
 }
+
+.safezone-button {
+    display: block;
+    width: 100%;
+    padding: 13px 18px;
+    margin-top: 12px;
+    background: #ffffff;
+    color: #222222;
+    border: 1px solid #e0a000;
+    border-radius: 7px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.safezone-button:hover {
+    background: #fff5d9;
+}

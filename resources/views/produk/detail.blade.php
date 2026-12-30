@@ -14,28 +14,26 @@
     <header class="detail-header">
         <div class="header-container">
 
-            <a href="{{ url('/home') }}" class="logo">
+            <a href="{{ route('home') }}" class="logo">
                 <img src="{{ asset('images/Group 7.png') }}" alt="Logo FJB Itenas">
                 <span>FJB <b>Itenas</b></span>
             </a>
 
-            <a href="{{ url('/home') }}" class="back-home">
+            <a href="{{ route('home') }}" class="back-home">
                 Kembali ke Beranda
             </a>
 
         </div>
     </header>
 
-
     <!-- KONTEN DETAIL PRODUK -->
     <main class="detail-container">
 
         <div class="breadcrumb">
-            <a href="{{ url('/home') }}">Beranda</a>
+            <a href="{{ route('home') }}">Beranda</a>
             <span>/</span>
             <span>Detail Produk</span>
         </div>
-
 
         <section class="detail-layout">
 
@@ -43,15 +41,14 @@
             <div class="product-gallery">
 
                 <div class="main-image" id="mainImage">
-                    <!-- Foto produk dari backend -->
+                    <!-- Foto utama produk dari backend -->
                 </div>
 
                 <div class="thumbnail-list">
-                    <!-- Thumbnail foto produk dari backend -->
+                    <!-- Thumbnail produk dari backend -->
                 </div>
 
             </div>
-
 
             <!-- INFORMASI PRODUK -->
             <div class="product-information">
@@ -68,39 +65,34 @@
                     Harga Produk
                 </h2>
 
-
                 <!-- DESKRIPSI -->
                 <div class="product-description">
-
                     <h3>Deskripsi Produk</h3>
 
                     <p>
-                        Informasi deskripsi produk akan ditampilkan di sini.
+                        Informasi deskripsi produk akan ditampilkan
+                        di sini setelah data produk tersedia.
                     </p>
-
                 </div>
-
 
                 <!-- SPESIFIKASI -->
                 <div class="product-specification">
-
                     <h3>Spesifikasi Produk</h3>
 
                     <div class="specification-list">
                         <!-- Spesifikasi produk dari backend -->
                     </div>
-
                 </div>
 
-
-                <!-- INFORMASI PENJUAL -->
+                <!-- PENJUAL -->
                 <div class="seller-information">
-
                     <h3>Informasi Penjual</h3>
 
                     <div class="seller-profile">
 
-                        <div class="seller-photo"></div>
+                        <div class="seller-photo">
+                            <!-- Foto profil penjual -->
+                        </div>
 
                         <div class="seller-detail">
                             <strong>Nama Penjual</strong>
@@ -108,26 +100,32 @@
                         </div>
 
                     </div>
-
                 </div>
-
 
                 <!-- TOMBOL AKSI -->
                 <div class="product-actions">
 
-    <button type="button"
-        class="whatsapp-button"
-        onclick="openWhatsappModal()">
-        Kirim pesan ke WhatsApp
-    </button>
+                    <button
+                        type="button"
+                        class="whatsapp-button"
+                        onclick="openWhatsappModal()">
+                        Kirim Pesan ke WhatsApp
+                    </button>
 
-    <button type="button"
-        class="cod-button"
-        onclick="openCodModal()">
-        Ajukan transaksi COD
-    </button>
+                    <button
+                        type="button"
+                        class="cod-button"
+                        onclick="openCodModal()">
+                        Ajukan Transaksi COD
+                    </button>
 
-</div>
+                    <a
+                        href="{{ route('safezone.cod') }}"
+                        class="safezone-button">
+                        Lihat Denah Safe Zone COD
+                    </a>
+
+                </div>
 
             </div>
 
@@ -135,13 +133,13 @@
 
     </main>
 
-
-    <!-- MODAL COD -->
+    <!-- MODAL PENGAJUAN COD -->
     <div class="modal-overlay" id="codModal">
 
         <div class="modal-content">
 
-            <button class="close-modal"
+            <button
+                class="close-modal"
                 type="button"
                 onclick="closeCodModal()">
                 &times;
@@ -155,32 +153,53 @@
 
             <form id="codForm">
 
-                <label for="safeZone">Pilih Safe Zone</label>
+                <label for="safeZone">
+                    Pilih Safe Zone
+                </label>
 
                 <select id="safeZone" required>
                     <option value="">Pilih lokasi pertemuan</option>
+                    <option value="24. Cafetaria">24. Cafetaria</option>
+                    <option value="23. Masjid Itenas">23. Masjid Itenas</option>
+                    <option value="22. Student Center">22. Student Center</option>
+                    <option value="Lapangan Basket dan Futsal">
+                        Lapangan Basket dan Futsal
+                    </option>
+                    <option value="9. UPT Perpustakaan">
+                        9. UPT Perpustakaan
+                    </option>
                 </select>
 
+                <label for="meetingDate">
+                    Tanggal Pertemuan
+                </label>
 
-                <label for="meetingDate">Tanggal Pertemuan</label>
+                <input
+                    type="date"
+                    id="meetingDate"
+                    required>
 
-                <input type="date" id="meetingDate" required>
+                <label for="meetingTime">
+                    Waktu Pertemuan
+                </label>
 
+                <input
+                    type="time"
+                    id="meetingTime"
+                    required>
 
-                <label for="meetingTime">Waktu Pertemuan</label>
-
-                <input type="time" id="meetingTime" required>
-
-
-                <label for="meetingNote">Catatan untuk Penjual</label>
+                <label for="meetingNote">
+                    Catatan untuk Penjual
+                </label>
 
                 <textarea
                     id="meetingNote"
                     placeholder="Tulis catatan untuk penjual..."
                     rows="4"></textarea>
 
-
-                <button type="submit" class="submit-cod">
+                <button
+                    type="submit"
+                    class="submit-cod">
                     Kirim Pengajuan COD
                 </button>
 
@@ -190,13 +209,13 @@
 
     </div>
 
-
     <!-- MODAL WHATSAPP -->
     <div class="modal-overlay" id="whatsappModal">
 
         <div class="modal-content">
 
-            <button class="close-modal"
+            <button
+                class="close-modal"
                 type="button"
                 onclick="closeWhatsappModal()">
                 &times;
@@ -209,22 +228,19 @@
             </p>
 
             <div class="message-preview" id="messagePreview">
-                <!-- Pesan otomatis dari data produk akan ditampilkan di sini -->
+                Pesan produk akan ditampilkan di sini.
             </div>
 
-
-            <button type="button"
+            <button
+                type="button"
                 class="submit-whatsapp"
                 onclick="copyWhatsappMessage()">
-
                 Salin & Siapkan Pesan
-
             </button>
 
         </div>
 
     </div>
-
 
     <!-- JAVASCRIPT -->
     <script src="{{ asset('js/detail.js') }}"></script>

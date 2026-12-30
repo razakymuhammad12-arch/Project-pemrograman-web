@@ -23,6 +23,7 @@
                 <a href="{{ url('/home') }}">Beranda</a>
                 <a href="#kategori">Kategori</a>
                 <a href="#produk">Produk</a>
+                <a href="{{ route('safezone.cod') }}">Safezone COD</a>
             </nav>
 
             <div class="header-user">
