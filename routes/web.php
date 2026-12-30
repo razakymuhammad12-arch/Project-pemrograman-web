@@ -29,20 +29,26 @@ Route::middleware('guest')->group(function () {
         return view('auth.verify');
     })->name('verify.preview');
 });
+
 // Halaman Lupa Password
 Route::get('/lupa-password', function () {
     return view('auth.forgot-password');
 })->name('forgot-password.preview');
 
-// Homepage setelah login
+// Homepage
 Route::get('/home', function () {
     return view('home');
 })->name('home');
 
-// Preview halaman detail produk
+// Halaman Detail Produk
 Route::get('/detail-produk', function () {
     return view('produk.detail');
 })->name('produk.detail.preview');
+
+// Halaman Safezone COD
+Route::get('/safezone-cod', function () {
+    return view('produk.safezone-cod');
+})->name('safezone.cod');
 
 // Logout
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])

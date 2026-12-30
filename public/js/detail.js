@@ -1,62 +1,96 @@
-/* ==============================
-   MODAL DETAIL PRODUK
-============================== */
-
-// Membuka modal COD
+// MODAL COD
 function openCodModal() {
     document.getElementById('codModal').classList.add('active');
 }
 
-// Menutup modal COD
 function closeCodModal() {
     document.getElementById('codModal').classList.remove('active');
 }
 
-// Membuka modal WhatsApp
+
+// MODAL WHATSAPP
 function openWhatsappModal() {
     document.getElementById('whatsappModal').classList.add('active');
 }
 
-// Menutup modal WhatsApp
 function closeWhatsappModal() {
     document.getElementById('whatsappModal').classList.remove('active');
 }
 
 
-// Menutup modal jika area luar diklik
+// MENUTUP MODAL KETIKA AREA LUAR DIKLIK
 document.querySelectorAll('.modal-overlay').forEach(function(modal) {
+
     modal.addEventListener('click', function(event) {
+
         if (event.target === modal) {
             modal.classList.remove('active');
         }
+
     });
+
 });
 
 
-// Mencegah form COD mengirim data ke backend
-document.getElementById('codForm').addEventListener('submit', function(event) {
-    event.preventDefault();
+// FORM PENGAJUAN COD
+const codForm = document.getElementById('codForm');
 
-    alert('Tampilan pengajuan COD berhasil diuji. Pengiriman ke penjual belum dihubungkan ke backend.');
+if (codForm) {
 
-    closeCodModal();
-});
+    codForm.addEventListener('submit', function(event) {
+
+        event.preventDefault();
+
+        const safeZone = document.getElementById('safeZone').value;
+        const meetingDate = document.getElementById('meetingDate').value;
+        const meetingTime = document.getElementById('meetingTime').value;
+
+        if (!safeZone || !meetingDate || !meetingTime) {
+            alert('Silakan lengkapi informasi pertemuan COD.');
+            return;
+        }
+
+        alert(
+            'Pengajuan COD berhasil diuji!\n\n' +
+            'Lokasi: ' + safeZone + '\n' +
+            'Tanggal: ' + meetingDate + '\n' +
+            'Waktu: ' + meetingTime + '\n\n' +
+            'Pengiriman pengajuan ke penjual belum dihubungkan ke backend.'
+        );
+
+        closeCodModal();
+
+        codForm.reset();
+
+    });
+
+}
 
 
-// Menyiapkan pesan WhatsApp
+// MENYALIN PESAN WHATSAPP
 function copyWhatsappMessage() {
+
     const message = document.getElementById('messagePreview').innerText.trim();
 
-    if (message === '') {
+    if (!message || message === 'Pesan produk akan ditampilkan di sini.') {
+
         alert('Pesan belum tersedia karena data produk dan penjual belum dihubungkan.');
+
         return;
     }
 
     navigator.clipboard.writeText(message)
+
         .then(function() {
-            alert('Pesan berhasil disalin. Fitur pengiriman WhatsApp belum dihubungkan.');
+
+            alert('Pesan berhasil disalin!');
+
         })
+
         .catch(function() {
-            alert('Pesan belum bisa disalin. Silakan coba melalui browser yang mendukung clipboard.');
+
+            alert('Pesan gagal disalin. Silakan coba kembali.');
+
         });
+
 }
