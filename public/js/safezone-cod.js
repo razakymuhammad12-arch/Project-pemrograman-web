@@ -1,13 +1,13 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const pins = document.querySelectorAll(".map-pin");
     const cards = document.querySelectorAll(".zone-card");
     const activeLabel = document.getElementById("active-pin-label");
 
+    // Memilih lokasi COD
     function selectZone(id) {
 
-        // Mengaktifkan titik peta
+        // Mengaktifkan titik pada denah
         pins.forEach(function (pin) {
             const isActive = pin.dataset.zone === id;
 
@@ -29,6 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         if (selectedCard && activeLabel) {
+
             const title = selectedCard.querySelector(
                 ".zone-heading strong"
             );
@@ -53,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Lokasi pertama aktif saat halaman dibuka
+    // Mengaktifkan lokasi pertama saat halaman dibuka
     selectZone("1");
 
 });

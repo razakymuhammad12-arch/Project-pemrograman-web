@@ -160,11 +160,8 @@
                 <select id="safeZone" required>
                     <option value="">Pilih lokasi pertemuan</option>
                     <option value="24. Cafetaria">24. Cafetaria</option>
-                    <option value="23. Masjid Itenas">23. Masjid Itenas</option>
-                    <option value="22. Student Center">22. Student Center</option>
-                    <option value="Lapangan Basket dan Futsal">
-                        Lapangan Basket dan Futsal
-                    </option>
+                    <option value="2. Komunal Gd. 2">2. Komunal Gd. 2</option>
+                    <option value="15. Plaza Rektorat">15. Plaza Rektorat</option>
                     <option value="9. UPT Perpustakaan">
                         9. UPT Perpustakaan
                     </option>

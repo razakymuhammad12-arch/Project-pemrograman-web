@@ -31,6 +31,7 @@
             </div>
 
             <div class="navbar-right">
+
                 <nav class="nav-links">
                     <a href="{{ route('home') }}" class="nav-link">Katalog</a>
                     <a href="{{ route('safezone.cod') }}" class="nav-link active">Safe Zone COD</a>
@@ -41,13 +42,17 @@
                     + Jual Barang
                 </a>
 
+                <!-- PROFIL PENGGUNA -->
                 @auth
-                    <span class="avatar">
+                    <a href="{{ route('akun.pengaturan') }}" class="avatar">
                         {{ strtoupper(substr(Auth::user()->name, 0, 2)) }}
-                    </span>
+                    </a>
                 @else
-                    <a href="{{ route('login') }}" class="avatar">FR</a>
+                    <a href="{{ route('login') }}" class="avatar">
+                        FR
+                    </a>
                 @endauth
+
             </div>
 
         </div>
@@ -73,13 +78,13 @@
                 <h1>Safe Zone COD Kampus Itenas</h1>
 
                 <p>
-                    Pilih salah satu dari lima titik temu resmi yang ramai
+                    Pilih salah satu dari empat titik temu resmi yang ramai
                     dan mudah dikenali di lingkungan Institut Teknologi Nasional Bandung.
                 </p>
             </div>
 
             <span class="zone-count-pill">
-                5 titik resmi aktif
+                4 titik resmi aktif
             </span>
         </div>
 
@@ -97,11 +102,14 @@
                         alt="Denah Kampus Itenas"
                     >
 
+                    <!-- EMPAT TITIK COD -->
                     <button class="map-pin map-pin-1" type="button" data-zone="1" aria-pressed="true">1</button>
+
                     <button class="map-pin map-pin-2" type="button" data-zone="2" aria-pressed="false">2</button>
+
                     <button class="map-pin map-pin-3" type="button" data-zone="3" aria-pressed="false">3</button>
+
                     <button class="map-pin map-pin-4" type="button" data-zone="4" aria-pressed="false">4</button>
-                    <button class="map-pin map-pin-5" type="button" data-zone="5" aria-pressed="false">5</button>
 
                 </div>
 
@@ -127,6 +135,7 @@
                     <!-- LOKASI 1 -->
                     <li>
                         <button class="zone-card" type="button" data-zone="1" aria-pressed="true">
+
                             <span class="zone-number">1</span>
 
                             <span class="zone-body">
@@ -153,24 +162,25 @@
                                     </span>
                                 </span>
                             </span>
+
                         </button>
                     </li>
 
                     <!-- LOKASI 2 -->
                     <li>
                         <button class="zone-card" type="button" data-zone="2" aria-pressed="false">
+
                             <span class="zone-number">2</span>
 
                             <span class="zone-body">
                                 <span class="zone-heading">
-                                    <strong>23. Masjid Itenas</strong>
-                                    <span class="zone-tag">Tenang & tertib</span>
+                                    <strong>2. Komunal Gd. 2</strong>
+                                    <span class="zone-tag">Area terbuka</span>
                                 </span>
 
                                 <span class="zone-description">
-                                    Berada di sisi selatan bersebelahan dengan
-                                    Koperasi dan Gedung Serba Guna. Cocok untuk
-                                    serah terima singkat sebelum atau sesudah kuliah.
+                                    berada di belakang Gd. 2 dekat tangga masuk ke lantai 2. Cocok untuk
+                                    transaksi COD barang kecil seperti aksesoris, buku, atau pakaian.
                                 </span>
 
                                 <span class="zone-meta">
@@ -181,28 +191,28 @@
 
                                     <span>
                                         <small>Patokan temu</small>
-                                        <strong>Selasar luar arah Koperasi</strong>
+                                        <strong>di depan gedung 2</strong>
                                     </span>
                                 </span>
                             </span>
+
                         </button>
                     </li>
 
                     <!-- LOKASI 3 -->
                     <li>
                         <button class="zone-card" type="button" data-zone="3" aria-pressed="false">
+
                             <span class="zone-number">3</span>
 
                             <span class="zone-body">
                                 <span class="zone-heading">
-                                    <strong>22. Student Center</strong>
-                                    <span class="zone-tag">Area UKM</span>
+                                    <strong>15. Plaza Rektorat</strong>
+                                    <span class="zone-tag">Area terbuka</span>
                                 </span>
 
                                 <span class="zone-description">
-                                    Pusat kegiatan mahasiswa yang terhubung
-                                    dengan Kantin SC dan gedung desain.
-                                    Strategis untuk transaksi antar mahasiswa.
+                                    terletak di bagian depan Gedung Rektorat dekat jalur masuk motor. 
                                 </span>
 
                                 <span class="zone-meta">
@@ -213,60 +223,28 @@
 
                                     <span>
                                         <small>Patokan temu</small>
-                                        <strong>Teras SC dekat Kantin SC</strong>
+                                        <strong>depan gedung rektorat atau parkiran depan</strong>
                                     </span>
                                 </span>
                             </span>
+
                         </button>
                     </li>
 
                     <!-- LOKASI 4 -->
                     <li>
                         <button class="zone-card" type="button" data-zone="4" aria-pressed="false">
+
                             <span class="zone-number">4</span>
 
                             <span class="zone-body">
                                 <span class="zone-heading">
-                                    <strong>Lap. Basket & Futsal (sekitar Tribun)</strong>
-                                    <span class="zone-tag">Area terbuka</span>
+                                    <strong>9. UPT - Perpustakaan, Ruang Kuliah Umum (Sekitar Kandang Gajah)</strong>
+                                    <span class="zone-tag">Teduh dan fokus</span>
                                 </span>
 
                                 <span class="zone-description">
-                                    Ruang terbuka di bagian utara dekat jalur
-                                    masuk motor dan Pos Satpam. Praktis untuk
-                                    COD barang berukuran besar.
-                                </span>
-
-                                <span class="zone-meta">
-                                    <span>
-                                        <small>Jam ramai</small>
-                                        <strong>10.00 sampai 17.00 WIB</strong>
-                                    </span>
-
-                                    <span>
-                                        <small>Patokan temu</small>
-                                        <strong>Bangku tribun sisi lapangan</strong>
-                                    </span>
-                                </span>
-                            </span>
-                        </button>
-                    </li>
-
-                    <!-- LOKASI 5 -->
-                    <li>
-                        <button class="zone-card" type="button" data-zone="5" aria-pressed="false">
-                            <span class="zone-number">5</span>
-
-                            <span class="zone-body">
-                                <span class="zone-heading">
-                                    <strong>9. UPT Perpustakaan dan Ruang Kuliah Umum</strong>
-                                    <span class="zone-tag">Teduh & fokus</span>
-                                </span>
-
-                                <span class="zone-description">
-                                    Terletak tepat di samping Areal Gazebo
-                                    dan jalur ruang kuliah umum. Ideal untuk
-                                    mengecek buku modul, kalkulator, dan laptop.
+                                    Terletak tepat di samping Areal Gazebo dan jalur ruang kuliah umum. Ideal untuk mengecek buku modul, kalkulator, serta perangkat laptop dengan tenang
                                 </span>
 
                                 <span class="zone-meta">
@@ -281,6 +259,7 @@
                                     </span>
                                 </span>
                             </span>
+
                         </button>
                     </li>
 
@@ -336,6 +315,7 @@
         </div>
     </footer>
 
+    <!-- JAVASCRIPT -->
     <script src="{{ asset('js/safezone-cod.js') }}"></script>
 
 </body>
