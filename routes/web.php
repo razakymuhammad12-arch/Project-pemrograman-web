@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -54,6 +55,18 @@ Route::get('/detail-produk', function () {
 Route::get('/safezone-cod', function () {
     return view('produk.safezone-cod');
 })->name('safezone.cod');
+
+// Katalog dan detail produk dapat dilihat tanpa login.
+Route::get('/produk', [ProductController::class, 'index'])->name('produk.index');
+Route::get('/produk/{product}', [ProductController::class, 'show'])->name('produk.show');
+
+// Perubahan produk hanya dapat dilakukan oleh pengguna yang sudah login.
+Route::middleware('auth')->group(function () {
+    Route::post('/produk', [ProductController::class, 'store'])->name('produk.store');
+    Route::put('/produk/{product}', [ProductController::class, 'update'])->name('produk.update');
+    Route::patch('/produk/{product}', [ProductController::class, 'update'])->name('produk.update.patch');
+    Route::delete('/produk/{product}', [ProductController::class, 'destroy'])->name('produk.destroy');
+});
 
 // Logout
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
