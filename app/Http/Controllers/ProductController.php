@@ -213,7 +213,10 @@ class ProductController extends Controller
             ] : null,
             'images' => $product->images->map(fn ($image): array => [
                 'id' => $image->id,
-                'image_path' => $image->image_path,
+                'content_url' => route('produk.images.content', [
+                    'product' => $product->id,
+                    'image' => $image->id,
+                ]),
                 'is_primary' => $image->is_primary,
                 'sort_order' => $image->sort_order,
             ])->values(),
