@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Services\ProductImageProcessor;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,6 +13,24 @@ class Product extends Model
 {
     // Menandai produk terhapus tanpa membuang datanya secara permanen.
     use SoftDeletes;
+
+    private array $imagePathsForForceDelete = [];
+
+    protected static function booted(): void
+    {
+        static::forceDeleting(function (Product $product): void {
+            $product->imagePathsForForceDelete = $product->images()->pluck('image_path')->all();
+        });
+
+        static::forceDeleted(function (Product $product): void {
+            $paths = $product->imagePathsForForceDelete;
+            $productId = $product->id;
+
+            DB::afterCommit(function () use ($paths, $productId): void {
+                app(ProductImageProcessor::class)->deleteAfterProductForceDelete($paths, $productId);
+            });
+        });
+    }
 
     // Hanya data produk yang boleh diisi langsung; pemilik dan status ditetapkan lewat alur backend
     protected $fillable = [
