@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductImageController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\TransactionHistoryController;
 use App\Models\Category;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -115,6 +116,20 @@ Route::get('/produk/{product}/images/{image}/content', [ProductImageController::
 
 // ROUTE YANG MEMERLUKAN LOGIN
 Route::middleware('auth')->group(function () {
+    Route::get('/transaksi-cod/riwayat', [TransactionHistoryController::class, 'index'])
+        ->name('transaksi.cod.history.index');
+    Route::get('/transaksi-cod/riwayat/{transaction}', [TransactionHistoryController::class, 'show'])
+        ->whereNumber('transaction')
+        ->name('transaksi.cod.history.show');
+
+    Route::prefix('admin')->middleware('role:admin')->name('admin.')->group(function () {
+        Route::get('/transaksi-cod/riwayat', [TransactionHistoryController::class, 'adminIndex'])
+            ->name('transaksi.cod.history.index');
+        Route::get('/transaksi-cod/riwayat/{transaction}', [TransactionHistoryController::class, 'adminShow'])
+            ->whereNumber('transaction')
+            ->name('transaksi.cod.history.show');
+    });
+
     Route::post('/transaksi-cod', [TransactionController::class, 'store'])->name('transaksi.cod.store');
     Route::post('/transaksi-cod/{transaction}/accept', [TransactionController::class, 'accept'])
         ->name('transaksi.cod.accept');
