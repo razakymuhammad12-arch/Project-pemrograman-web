@@ -363,6 +363,84 @@ class TransactionController extends Controller
         ]);
     }
 
+    /** Catat checkout masing-masing pihak dan selesaikan transaksi pada checkout kedua. */
+    public function checkOut(Request $request, Transaction $transaction): JsonResponse
+    {
+        $unexpectedKeys = array_diff($request->keys(), ['_token', '_method']);
+
+        if ($unexpectedKeys !== []) {
+            throw ValidationException::withMessages([
+                'request' => 'Request checkout tidak menerima field tambahan.',
+            ]);
+        }
+
+        [$checkedOutTransaction, $product] = DB::transaction(function () use ($request, $transaction): array {
+            $product = Product::query()
+                ->lockForUpdate()
+                ->findOrFail($transaction->product_id);
+
+            $lockedTransaction = Transaction::query()
+                ->whereKey($transaction->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            abort_unless((int) $lockedTransaction->product_id === (int) $product->id, 409);
+
+            $actorId = (int) $request->user()->id;
+
+            if ((int) $lockedTransaction->buyer_id === $actorId) {
+                $timestampColumn = 'buyer_checked_out_at';
+                $otherTimestampColumn = 'seller_checked_out_at';
+            } elseif ((int) $lockedTransaction->seller_id === $actorId) {
+                $timestampColumn = 'seller_checked_out_at';
+                $otherTimestampColumn = 'buyer_checked_out_at';
+            } else {
+                abort(403);
+            }
+
+            if ($lockedTransaction->status !== 'check_in') {
+                abort(409, 'Transaksi belum berada pada tahap check-in.');
+            }
+
+            if ($lockedTransaction->buyer_checked_in_at === null
+                || $lockedTransaction->seller_checked_in_at === null) {
+                abort(409, 'Kedua pihak harus check-in sebelum checkout.');
+            }
+
+            if ($lockedTransaction->{$timestampColumn} !== null) {
+                abort(409, 'Pihak ini sudah melakukan checkout.');
+            }
+
+            $updates = [$timestampColumn => CarbonImmutable::now('UTC')];
+
+            if ($lockedTransaction->{$otherTimestampColumn} !== null) {
+                $updates['status'] = 'completed';
+            }
+
+            $lockedTransaction->forceFill($updates)->save();
+
+            if ($lockedTransaction->status === 'completed') {
+                $product->forceFill(['availability_status' => 'sold_out'])->save();
+            }
+
+            return [$lockedTransaction, $product];
+        });
+
+        return response()->json([
+            'data' => [
+                'id' => $checkedOutTransaction->id,
+                'transaction_code' => $checkedOutTransaction->transaction_code,
+                'status' => $checkedOutTransaction->status,
+                'buyer_checked_out_at' => $checkedOutTransaction->buyer_checked_out_at?->utc()->toIso8601String(),
+                'seller_checked_out_at' => $checkedOutTransaction->seller_checked_out_at?->utc()->toIso8601String(),
+                'product' => [
+                    'id' => $product->id,
+                    'availability_status' => $product->availability_status,
+                ],
+            ],
+        ]);
+    }
+
     private function ensureActionRequestHasNoExtraFields(Request $request): void
     {
         $unexpectedKeys = array_diff($request->keys(), ['_token', '_method']);

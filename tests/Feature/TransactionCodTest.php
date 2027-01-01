@@ -1045,6 +1045,220 @@ class TransactionCodTest extends TestCase
         $this->assertNull($transaction->seller_checked_in_at);
     }
 
+    public function test_buyer_can_check_out_after_both_parties_checked_in(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-01-01T03:00:00+00:00'));
+        [$product, $transaction, $buyer] = $this->checkedInTransaction();
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-out")
+            ->assertOk()
+            ->assertJsonPath('data.status', 'check_in')
+            ->assertJsonPath('data.buyer_checked_out_at', now('UTC')->toIso8601String())
+            ->assertJsonPath('data.seller_checked_out_at', null)
+            ->assertJsonPath('data.product.availability_status', 'reserved');
+
+        $transaction->refresh();
+        $this->assertSame('check_in', $transaction->status);
+        $this->assertNotNull($transaction->buyer_checked_out_at);
+        $this->assertNull($transaction->seller_checked_out_at);
+        $this->assertSame('reserved', $product->fresh()->availability_status);
+    }
+
+    public function test_seller_can_check_out_after_both_parties_checked_in(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-01-01T03:00:00+00:00'));
+        [$product, $transaction, , $seller] = $this->checkedInTransaction();
+
+        $this->actingAs($seller)->postJson("/transaksi-cod/{$transaction->id}/check-out")
+            ->assertOk()
+            ->assertJsonPath('data.status', 'check_in')
+            ->assertJsonPath('data.buyer_checked_out_at', null)
+            ->assertJsonPath('data.seller_checked_out_at', now('UTC')->toIso8601String())
+            ->assertJsonPath('data.product.availability_status', 'reserved');
+
+        $transaction->refresh();
+        $this->assertSame('check_in', $transaction->status);
+        $this->assertNull($transaction->buyer_checked_out_at);
+        $this->assertNotNull($transaction->seller_checked_out_at);
+        $this->assertSame('reserved', $product->fresh()->availability_status);
+    }
+
+    public function test_second_checkout_completes_transaction_and_marks_product_sold_out(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-01-01T03:00:00+00:00'));
+        [$product, $transaction, $buyer, $seller] = $this->checkedInTransaction();
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-out")->assertOk();
+        $this->actingAs($seller)->postJson("/transaksi-cod/{$transaction->id}/check-out")
+            ->assertOk()
+            ->assertJsonPath('data.status', 'completed')
+            ->assertJsonPath('data.buyer_checked_out_at', now('UTC')->toIso8601String())
+            ->assertJsonPath('data.seller_checked_out_at', now('UTC')->toIso8601String())
+            ->assertJsonPath('data.product.availability_status', 'sold_out');
+
+        $this->assertSame('completed', $transaction->fresh()->status);
+        $this->assertNotNull($transaction->fresh()->buyer_checked_out_at);
+        $this->assertNotNull($transaction->fresh()->seller_checked_out_at);
+        $this->assertSame('sold_out', $product->fresh()->availability_status);
+    }
+
+    public function test_buyer_cannot_submit_seller_checkout_timestamp(): void
+    {
+        [$product, $transaction, $buyer] = $this->checkedInTransaction();
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-out", [
+            'seller_checked_out_at' => now()->toIso8601String(),
+        ])->assertUnprocessable()->assertJsonValidationErrors('request');
+
+        $this->assertSame('check_in', $transaction->fresh()->status);
+        $this->assertNull($transaction->fresh()->buyer_checked_out_at);
+        $this->assertNull($transaction->fresh()->seller_checked_out_at);
+        $this->assertSame('reserved', $product->fresh()->availability_status);
+    }
+
+    public function test_seller_cannot_submit_buyer_checkout_timestamp(): void
+    {
+        [$product, $transaction, , $seller] = $this->checkedInTransaction();
+
+        $this->actingAs($seller)->postJson("/transaksi-cod/{$transaction->id}/check-out", [
+            'buyer_checked_out_at' => now()->toIso8601String(),
+        ])->assertUnprocessable()->assertJsonValidationErrors('request');
+
+        $this->assertSame('check_in', $transaction->fresh()->status);
+        $this->assertNull($transaction->fresh()->buyer_checked_out_at);
+        $this->assertNull($transaction->fresh()->seller_checked_out_at);
+        $this->assertSame('reserved', $product->fresh()->availability_status);
+    }
+
+    public function test_same_party_cannot_check_out_twice(): void
+    {
+        [$product, $transaction, $buyer] = $this->checkedInTransaction();
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-out")->assertOk();
+        $firstTimestamp = $transaction->fresh()->buyer_checked_out_at->toISOString();
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-out")->assertConflict();
+
+        $this->assertSame('check_in', $transaction->fresh()->status);
+        $this->assertSame($firstTimestamp, $transaction->fresh()->buyer_checked_out_at->toISOString());
+        $this->assertSame('reserved', $product->fresh()->availability_status);
+    }
+
+    public function test_unrelated_user_cannot_check_out(): void
+    {
+        [$product, $transaction] = $this->checkedInTransaction();
+
+        $this->actingAs(User::factory()->create())->postJson("/transaksi-cod/{$transaction->id}/check-out")
+            ->assertForbidden();
+
+        $this->assertSame('check_in', $transaction->fresh()->status);
+        $this->assertNull($transaction->fresh()->buyer_checked_out_at);
+        $this->assertNull($transaction->fresh()->seller_checked_out_at);
+        $this->assertSame('reserved', $product->fresh()->availability_status);
+    }
+
+    public function test_guest_cannot_check_out(): void
+    {
+        [$product, $transaction] = $this->checkedInTransaction();
+
+        $this->postJson("/transaksi-cod/{$transaction->id}/check-out")->assertUnauthorized();
+
+        $this->assertSame('check_in', $transaction->fresh()->status);
+        $this->assertNull($transaction->fresh()->buyer_checked_out_at);
+        $this->assertNull($transaction->fresh()->seller_checked_out_at);
+        $this->assertSame('reserved', $product->fresh()->availability_status);
+    }
+
+    public function test_non_check_in_statuses_cannot_check_out(): void
+    {
+        foreach (['pending', 'accepted', 'rejected', 'cancelled', 'expired', 'completed'] as $status) {
+            $buyer = User::factory()->create();
+            $product = $this->createProduct(User::factory()->create(), [
+                'availability_status' => $status === 'completed' ? 'sold_out' : 'reserved',
+            ]);
+            $transaction = $this->createTransaction($product, $buyer, $this->createLocation(), [
+                'status' => $status,
+                'buyer_checked_in_at' => now()->subMinute(),
+                'seller_checked_in_at' => now()->subMinute(),
+            ]);
+
+            $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-out")->assertConflict();
+
+            $this->assertSame($status, $transaction->fresh()->status);
+            $this->assertNull($transaction->fresh()->buyer_checked_out_at);
+            $this->assertNull($transaction->fresh()->seller_checked_out_at);
+            $this->assertSame($status === 'completed' ? 'sold_out' : 'reserved', $product->fresh()->availability_status);
+        }
+    }
+
+    public function test_checkout_is_rejected_until_both_parties_checked_in(): void
+    {
+        $buyer = User::factory()->create();
+        $product = $this->createProduct(User::factory()->create(), ['availability_status' => 'reserved']);
+        $transaction = $this->createTransaction($product, $buyer, $this->createLocation(), [
+            'status' => 'check_in',
+            'buyer_checked_in_at' => now()->subMinute(),
+        ]);
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-out")->assertConflict();
+
+        $this->assertSame('check_in', $transaction->fresh()->status);
+        $this->assertNull($transaction->fresh()->buyer_checked_out_at);
+        $this->assertSame('reserved', $product->fresh()->availability_status);
+    }
+
+    public function test_checkout_is_rejected_when_neither_party_has_checked_in(): void
+    {
+        $buyer = User::factory()->create();
+        $product = $this->createProduct(User::factory()->create(), ['availability_status' => 'reserved']);
+        $transaction = $this->createTransaction($product, $buyer, $this->createLocation(), [
+            'status' => 'check_in',
+        ]);
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-out")->assertConflict();
+
+        $this->assertSame('check_in', $transaction->fresh()->status);
+        $this->assertNull($transaction->fresh()->buyer_checked_out_at);
+        $this->assertNull($transaction->fresh()->seller_checked_out_at);
+        $this->assertSame('reserved', $product->fresh()->availability_status);
+    }
+
+    public function test_second_checkout_completes_after_expiry_when_both_checked_in(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-01-01T03:00:00+00:00'));
+        [$product, $transaction, $buyer, $seller] = $this->checkedInTransaction([
+            'expires_at' => now('UTC')->subMinute(),
+        ]);
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-out")->assertOk();
+        $this->actingAs($seller)->postJson("/transaksi-cod/{$transaction->id}/check-out")
+            ->assertOk()
+            ->assertJsonPath('data.status', 'completed')
+            ->assertJsonPath('data.product.availability_status', 'sold_out');
+
+        $this->assertSame('completed', $transaction->fresh()->status);
+        $this->assertSame('sold_out', $product->fresh()->availability_status);
+    }
+
+    public function test_checkout_write_failure_rolls_back_timestamp_status_and_product(): void
+    {
+        [$product, $transaction, $buyer, $seller] = $this->checkedInTransaction();
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-out")->assertOk();
+        $buyerTimestamp = $transaction->fresh()->buyer_checked_out_at->toISOString();
+
+        Event::listen('eloquent.updating: '.Product::class, function (): void {
+            throw new RuntimeException('Simulated checkout product update failure.');
+        });
+
+        $this->actingAs($seller)->postJson("/transaksi-cod/{$transaction->id}/check-out")->assertServerError();
+
+        $transaction->refresh();
+        $this->assertSame('check_in', $transaction->status);
+        $this->assertSame($buyerTimestamp, $transaction->buyer_checked_out_at->toISOString());
+        $this->assertNull($transaction->seller_checked_out_at);
+        $this->assertSame('reserved', $product->fresh()->availability_status);
+    }
+
     private function pendingTransaction(): array
     {
         $seller = User::factory()->create();
@@ -1058,6 +1272,20 @@ class TransactionCodTest extends TestCase
     private function futureLocalSchedule(): string
     {
         return now('Asia/Jakarta')->addDay()->format('Y-m-d\\TH:i');
+    }
+
+    private function checkedInTransaction(array $overrides = []): array
+    {
+        $seller = User::factory()->create();
+        $buyer = User::factory()->create();
+        $product = $this->createProduct($seller, ['availability_status' => 'reserved']);
+        $transaction = $this->createTransaction($product, $buyer, $this->createLocation(), array_merge([
+            'status' => 'check_in',
+            'buyer_checked_in_at' => now()->subMinutes(2),
+            'seller_checked_in_at' => now()->subMinute(),
+        ], $overrides));
+
+        return [$product, $transaction, $buyer, $seller];
     }
 
     private function createLocation(bool $active = true, string $name = 'Safe Zone Uji'): CampusLocation
