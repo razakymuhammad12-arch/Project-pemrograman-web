@@ -122,6 +122,8 @@ Route::middleware('auth')->group(function () {
         ->name('transaksi.cod.reject');
     Route::post('/transaksi-cod/{transaction}/cancel', [TransactionController::class, 'cancel'])
         ->name('transaksi.cod.cancel');
+    Route::post('/transaksi-cod/{transaction}/check-in', [TransactionController::class, 'checkIn'])
+        ->name('transaksi.cod.check-in');
 
     // HALAMAN JUALAN SAYA
     Route::get('/jualan-saya', function () {
