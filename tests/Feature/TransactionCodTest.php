@@ -809,6 +809,242 @@ class TransactionCodTest extends TestCase
         $this->assertSame('reserved', $product->fresh()->availability_status);
     }
 
+    public function test_buyer_can_check_in_and_server_records_buyer_timestamp(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-01-01T03:00:00+00:00'));
+        $seller = User::factory()->create();
+        $buyer = User::factory()->create();
+        $product = $this->createProduct($seller);
+        $transaction = $this->createTransaction($product, $buyer, $this->createLocation(), [
+            'status' => 'accepted',
+            'expires_at' => now('UTC')->addHour(),
+        ]);
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-in")
+            ->assertOk()
+            ->assertJsonPath('data.status', 'check_in')
+            ->assertJsonPath('data.buyer_checked_in_at', now('UTC')->toIso8601String())
+            ->assertJsonPath('data.seller_checked_in_at', null);
+
+        $this->assertSame('check_in', $transaction->fresh()->status);
+        $this->assertNotNull($transaction->fresh()->buyer_checked_in_at);
+        $this->assertNull($transaction->fresh()->seller_checked_in_at);
+    }
+
+    public function test_seller_can_check_in_and_server_records_seller_timestamp(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-01-01T03:00:00+00:00'));
+        $seller = User::factory()->create();
+        $product = $this->createProduct($seller);
+        $transaction = $this->createTransaction($product, User::factory()->create(), $this->createLocation(), [
+            'status' => 'accepted',
+            'expires_at' => now('UTC')->addHour(),
+        ]);
+
+        $this->actingAs($seller)->postJson("/transaksi-cod/{$transaction->id}/check-in")
+            ->assertOk()
+            ->assertJsonPath('data.status', 'check_in')
+            ->assertJsonPath('data.buyer_checked_in_at', null)
+            ->assertJsonPath('data.seller_checked_in_at', now('UTC')->toIso8601String());
+
+        $this->assertSame('check_in', $transaction->fresh()->status);
+        $this->assertNotNull($transaction->fresh()->seller_checked_in_at);
+        $this->assertNull($transaction->fresh()->buyer_checked_in_at);
+    }
+
+    public function test_second_party_check_in_keeps_status_check_in_not_completed(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-01-01T03:00:00+00:00'));
+        $seller = User::factory()->create();
+        $buyer = User::factory()->create();
+        $product = $this->createProduct($seller);
+        $transaction = $this->createTransaction($product, $buyer, $this->createLocation(), [
+            'status' => 'accepted',
+            'expires_at' => now('UTC')->addHour(),
+        ]);
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-in")->assertOk();
+        $this->actingAs($seller)->postJson("/transaksi-cod/{$transaction->id}/check-in")
+            ->assertOk()
+            ->assertJsonPath('data.status', 'check_in')
+            ->assertJsonPath('data.buyer_checked_in_at', now('UTC')->toIso8601String())
+            ->assertJsonPath('data.seller_checked_in_at', now('UTC')->toIso8601String());
+
+        $transaction->refresh();
+        $this->assertSame('check_in', $transaction->status);
+        $this->assertNotNull($transaction->buyer_checked_in_at);
+        $this->assertNotNull($transaction->seller_checked_in_at);
+        $this->assertNotSame('completed', $transaction->status);
+    }
+
+    public function test_buyer_cannot_submit_seller_check_in_timestamp(): void
+    {
+        $buyer = User::factory()->create();
+        $product = $this->createProduct(User::factory()->create());
+        $transaction = $this->createTransaction($product, $buyer, $this->createLocation(), ['status' => 'accepted']);
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-in", [
+            'seller_checked_in_at' => now()->toIso8601String(),
+        ])->assertUnprocessable()->assertJsonValidationErrors('request');
+
+        $this->assertSame('accepted', $transaction->fresh()->status);
+        $this->assertNull($transaction->fresh()->buyer_checked_in_at);
+        $this->assertNull($transaction->fresh()->seller_checked_in_at);
+    }
+
+    public function test_seller_cannot_submit_buyer_check_in_timestamp(): void
+    {
+        $seller = User::factory()->create();
+        $product = $this->createProduct($seller);
+        $transaction = $this->createTransaction($product, User::factory()->create(), $this->createLocation(), ['status' => 'accepted']);
+
+        $this->actingAs($seller)->postJson("/transaksi-cod/{$transaction->id}/check-in", [
+            'buyer_checked_in_at' => now()->toIso8601String(),
+        ])->assertUnprocessable()->assertJsonValidationErrors('request');
+
+        $this->assertSame('accepted', $transaction->fresh()->status);
+        $this->assertNull($transaction->fresh()->buyer_checked_in_at);
+        $this->assertNull($transaction->fresh()->seller_checked_in_at);
+    }
+
+    public function test_same_party_cannot_check_in_twice(): void
+    {
+        $buyer = User::factory()->create();
+        $product = $this->createProduct(User::factory()->create());
+        $transaction = $this->createTransaction($product, $buyer, $this->createLocation(), ['status' => 'accepted']);
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-in")->assertOk();
+        $originalTimestamp = $transaction->fresh()->buyer_checked_in_at->toISOString();
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-in")->assertConflict();
+
+        $this->assertSame('check_in', $transaction->fresh()->status);
+        $this->assertSame($originalTimestamp, $transaction->fresh()->buyer_checked_in_at->toISOString());
+    }
+
+    public function test_unrelated_user_cannot_check_in(): void
+    {
+        $product = $this->createProduct(User::factory()->create());
+        $transaction = $this->createTransaction($product, User::factory()->create(), $this->createLocation(), ['status' => 'accepted']);
+
+        $this->actingAs(User::factory()->create())->postJson("/transaksi-cod/{$transaction->id}/check-in")
+            ->assertForbidden();
+
+        $this->assertSame('accepted', $transaction->fresh()->status);
+        $this->assertNull($transaction->fresh()->buyer_checked_in_at);
+        $this->assertNull($transaction->fresh()->seller_checked_in_at);
+    }
+
+    public function test_guest_cannot_check_in(): void
+    {
+        $product = $this->createProduct(User::factory()->create());
+        $transaction = $this->createTransaction($product, User::factory()->create(), $this->createLocation(), ['status' => 'accepted']);
+
+        $this->postJson("/transaksi-cod/{$transaction->id}/check-in")->assertUnauthorized();
+
+        $this->assertSame('accepted', $transaction->fresh()->status);
+        $this->assertNull($transaction->fresh()->buyer_checked_in_at);
+        $this->assertNull($transaction->fresh()->seller_checked_in_at);
+    }
+
+    public function test_pending_and_terminal_transactions_cannot_check_in(): void
+    {
+        foreach (['pending', 'rejected', 'cancelled', 'expired', 'completed'] as $status) {
+            $buyer = User::factory()->create();
+            $product = $this->createProduct(User::factory()->create());
+            $transaction = $this->createTransaction($product, $buyer, $this->createLocation(), ['status' => $status]);
+
+            $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-in")->assertConflict();
+
+            $this->assertSame($status, $transaction->fresh()->status);
+            $this->assertNull($transaction->fresh()->buyer_checked_in_at);
+            $this->assertNull($transaction->fresh()->seller_checked_in_at);
+        }
+    }
+
+    public function test_expired_transaction_cannot_check_in(): void
+    {
+        $buyer = User::factory()->create();
+        $product = $this->createProduct(User::factory()->create());
+        $transaction = $this->createTransaction($product, $buyer, $this->createLocation(), [
+            'status' => 'accepted',
+            'expires_at' => now()->subSecond(),
+        ]);
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-in")->assertConflict();
+
+        $this->assertSame('accepted', $transaction->fresh()->status);
+        $this->assertNull($transaction->fresh()->buyer_checked_in_at);
+    }
+
+    public function test_second_party_cannot_check_in_after_expiry_when_only_one_party_checked_in(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-01-01T03:00:00+00:00'));
+        $buyer = User::factory()->create();
+        $seller = User::factory()->create();
+        $product = $this->createProduct($seller);
+        $transaction = $this->createTransaction($product, $buyer, $this->createLocation(), [
+            'status' => 'accepted',
+            'expires_at' => now('UTC')->addMinute(),
+        ]);
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-in")->assertOk();
+        $buyerTimestamp = $transaction->fresh()->buyer_checked_in_at->toISOString();
+        $this->travel(2)->minutes();
+
+        $this->actingAs($seller)->postJson("/transaksi-cod/{$transaction->id}/check-in")->assertConflict();
+
+        $transaction->refresh();
+        $this->assertSame('check_in', $transaction->status);
+        $this->assertSame($buyerTimestamp, $transaction->buyer_checked_in_at->toISOString());
+        $this->assertNull($transaction->seller_checked_in_at);
+    }
+
+    public function test_both_check_ins_remain_valid_after_expiry_and_repeat_is_rejected(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-01-01T03:00:00+00:00'));
+        $buyer = User::factory()->create();
+        $seller = User::factory()->create();
+        $product = $this->createProduct($seller);
+        $transaction = $this->createTransaction($product, $buyer, $this->createLocation(), [
+            'status' => 'accepted',
+            'expires_at' => now('UTC')->addMinute(),
+        ]);
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-in")->assertOk();
+        $this->actingAs($seller)->postJson("/transaksi-cod/{$transaction->id}/check-in")->assertOk();
+        $buyerTimestamp = $transaction->fresh()->buyer_checked_in_at->toISOString();
+        $sellerTimestamp = $transaction->fresh()->seller_checked_in_at->toISOString();
+        $this->travel(2)->minutes();
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-in")
+            ->assertConflict()
+            ->assertJsonPath('message', 'Pihak ini sudah melakukan check-in.');
+
+        $transaction->refresh();
+        $this->assertSame('check_in', $transaction->status);
+        $this->assertSame($buyerTimestamp, $transaction->buyer_checked_in_at->toISOString());
+        $this->assertSame($sellerTimestamp, $transaction->seller_checked_in_at->toISOString());
+    }
+
+    public function test_check_in_write_failure_rolls_back_status_and_timestamp(): void
+    {
+        $buyer = User::factory()->create();
+        $product = $this->createProduct(User::factory()->create());
+        $transaction = $this->createTransaction($product, $buyer, $this->createLocation(), ['status' => 'accepted']);
+
+        Event::listen('eloquent.updated: '.Transaction::class, function (): void {
+            throw new RuntimeException('Simulated check-in persistence failure.');
+        });
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-in")->assertServerError();
+
+        $transaction->refresh();
+        $this->assertSame('accepted', $transaction->status);
+        $this->assertNull($transaction->buyer_checked_in_at);
+        $this->assertNull($transaction->seller_checked_in_at);
+    }
+
     private function pendingTransaction(): array
     {
         $seller = User::factory()->create();

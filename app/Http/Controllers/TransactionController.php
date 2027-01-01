@@ -293,6 +293,76 @@ class TransactionController extends Controller
         ]);
     }
 
+    /** Catat check-in pembeli atau penjual satu kali berdasarkan akun login. */
+    public function checkIn(Request $request, Transaction $transaction): JsonResponse
+    {
+        $unexpectedKeys = array_diff($request->keys(), ['_token', '_method']);
+
+        if ($unexpectedKeys !== []) {
+            throw ValidationException::withMessages([
+                'request' => 'Request check-in tidak menerima field tambahan.',
+            ]);
+        }
+
+        $checkedInTransaction = DB::transaction(function () use ($request, $transaction): Transaction {
+            $product = Product::query()
+                ->lockForUpdate()
+                ->findOrFail($transaction->product_id);
+
+            $lockedTransaction = Transaction::query()
+                ->whereKey($transaction->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            abort_unless((int) $lockedTransaction->product_id === (int) $product->id, 409);
+
+            $actorId = (int) $request->user()->id;
+
+            if ((int) $lockedTransaction->buyer_id === $actorId) {
+                $timestampColumn = 'buyer_checked_in_at';
+            } elseif ((int) $lockedTransaction->seller_id === $actorId) {
+                $timestampColumn = 'seller_checked_in_at';
+            } else {
+                abort(403);
+            }
+
+            if (!in_array($lockedTransaction->status, ['accepted', 'check_in'], true)) {
+                abort(409, 'Transaksi dengan status ini tidak dapat check-in.');
+            }
+
+            $now = CarbonImmutable::now('UTC');
+            $bothPartiesCheckedIn = $lockedTransaction->buyer_checked_in_at !== null
+                && $lockedTransaction->seller_checked_in_at !== null;
+
+            if (!$bothPartiesCheckedIn
+                && $lockedTransaction->expires_at !== null
+                && $lockedTransaction->expires_at->lessThanOrEqualTo($now)) {
+                abort(409, 'Batas waktu transaksi sudah berakhir.');
+            }
+
+            if ($lockedTransaction->{$timestampColumn} !== null) {
+                abort(409, 'Pihak ini sudah melakukan check-in.');
+            }
+
+            $lockedTransaction->forceFill([
+                $timestampColumn => $now,
+                'status' => 'check_in',
+            ])->save();
+
+            return $lockedTransaction;
+        });
+
+        return response()->json([
+            'data' => [
+                'id' => $checkedInTransaction->id,
+                'transaction_code' => $checkedInTransaction->transaction_code,
+                'status' => $checkedInTransaction->status,
+                'buyer_checked_in_at' => $checkedInTransaction->buyer_checked_in_at?->utc()->toIso8601String(),
+                'seller_checked_in_at' => $checkedInTransaction->seller_checked_in_at?->utc()->toIso8601String(),
+            ],
+        ]);
+    }
+
     private function ensureActionRequestHasNoExtraFields(Request $request): void
     {
         $unexpectedKeys = array_diff($request->keys(), ['_token', '_method']);
