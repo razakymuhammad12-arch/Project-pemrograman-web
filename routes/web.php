@@ -6,90 +6,142 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductImageController;
 use Illuminate\Support\Facades\Route;
+use App\Models\User;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
+// LOGIN, REGISTER, DAN VERIFIKASI
 Route::middleware('guest')->group(function () {
-    // Halaman Login
+
     Route::get('/login', function () {
         return view('auth.login');
     })->name('login');
 
     Route::post('/login', [AuthenticatedSessionController::class, 'store']);
 
-    // Halaman Register
     Route::get('/register', function () {
         return view('auth.register');
     })->name('register');
 
     Route::post('/register', [RegisteredUserController::class, 'store']);
 
-    // Halaman Verifikasi Email
     Route::get('/verify', function () {
         return view('auth.verify');
     })->name('verify.preview');
+
 });
 
-// Halaman Lupa Password
+// LUPA PASSWORD
 Route::get('/lupa-password', function () {
     return view('auth.forgot-password');
 })->name('forgot-password.preview');
 
-// Homepage
+// HOMEPAGE
 Route::get('/home', function () {
     return view('home');
 })->name('home');
 
-// Halaman Pengaturan Akun
+// PENGATURAN AKUN
 Route::get('/pengaturan-akun', function () {
     return view('akun.pengaturan');
 })->middleware('auth')->name('akun.pengaturan');
 
-// Halaman Detail Produk
+// DETAIL PRODUK PREVIEW
 Route::get('/detail-produk', function () {
     return view('produk.detail');
 })->name('produk.detail.preview');
 
-// Halaman Barang Tersimpan
+// BARANG TERSIMPAN
 Route::get('/barang-tersimpan', function () {
     return view('produk.favorit');
 })->name('produk.favorit');
 
-// Halaman Safezone COD
+// SAFEZONE COD
 Route::get('/safezone-cod', function () {
     return view('produk.safezone-cod');
 })->name('safezone.cod');
 
-// Katalog dan detail produk dapat dilihat tanpa login.
-Route::get('/produk', [ProductController::class, 'index'])->name('produk.index');
-Route::get('/produk/{product}', [ProductController::class, 'show'])->name('produk.show');
+
+// PROFIL PENJUAL
+Route::get('/profil-penjual/{user}', function (User $user) {
+
+    abort_unless($user->is_active, 404);
+
+    $products = $user->products()
+        ->with('images')
+        ->where('moderation_status', 'approved')
+        ->where('availability_status', 'available')
+        ->latest()
+        ->get();
+
+    $totalTransactions = $user->soldTransactions()
+        ->where('status', 'completed')
+        ->whereNotNull('completed_at')
+        ->count();
+
+    return view('produk.profil-penjual', compact(
+        'user',
+        'products',
+        'totalTransactions'
+    ));
+
+})->name('produk.profil-penjual');
+
+// KATALOG DAN DETAIL PRODUK API
+Route::get('/produk', [ProductController::class, 'index'])
+    ->name('produk.index');
+
+Route::get('/produk/{product}', [ProductController::class, 'show'])
+    ->name('produk.show');
+
 Route::get('/produk/{product}/images/{image}/content', [ProductImageController::class, 'content'])
     ->whereNumber('image')
     ->name('produk.images.content');
 
-// Perubahan produk hanya dapat dilakukan oleh pengguna yang sudah login.
+// ROUTE YANG MEMERLUKAN LOGIN
 Route::middleware('auth')->group(function () {
-    Route::post('/produk', [ProductController::class, 'store'])->name('produk.store');
-    Route::put('/produk/{product}', [ProductController::class, 'update'])->name('produk.update');
-    Route::patch('/produk/{product}', [ProductController::class, 'update'])->name('produk.update.patch');
-    Route::delete('/produk/{product}', [ProductController::class, 'destroy'])->name('produk.destroy');
 
+    // HALAMAN JUALAN SAYA
+    Route::get('/jualan-saya', function () {
+        return view('produk.jualan-saya');
+    })->name('produk.jualan-saya');
+
+    // TAMBAH PRODUK
+    Route::post('/produk', [ProductController::class, 'store'])
+        ->name('produk.store');
+
+    // EDIT PRODUK
+    Route::put('/produk/{product}', [ProductController::class, 'update'])
+        ->name('produk.update');
+
+    Route::patch('/produk/{product}', [ProductController::class, 'update'])
+        ->name('produk.update.patch');
+
+    // HAPUS PRODUK
+    Route::delete('/produk/{product}', [ProductController::class, 'destroy'])
+        ->name('produk.destroy');
+
+    // FOTO PRODUK
     Route::post('/produk/{product}/images', [ProductImageController::class, 'store'])
         ->name('produk.images.store');
+
     Route::put('/produk/{product}/images/{image}', [ProductImageController::class, 'replace'])
         ->whereNumber('image')
         ->name('produk.images.replace');
+
     Route::patch('/produk/{product}/images/{image}/primary', [ProductImageController::class, 'setPrimary'])
         ->whereNumber('image')
         ->name('produk.images.primary');
+
     Route::delete('/produk/{product}/images/{image}', [ProductImageController::class, 'destroy'])
         ->whereNumber('image')
         ->name('produk.images.destroy');
+
 });
 
-// Logout
+// LOGOUT
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
