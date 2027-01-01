@@ -1,58 +1,100 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="public/images/logo-fjb-itenas.png" alt="Logo Fakultas Jual Beli Itenas" width="180">
 </p>
 
-## About Laravel
+<h1 align="center">Fakultas Jual Beli Itenas (FJB Itenas)</h1>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+  Platform Marketplace Internal Civitas Akademika Institut Teknologi Nasional Bandung (Itenas)
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Fakultas Jual Beli Itenas (FJB Itenas)** adalah aplikasi marketplace berbasis web yang dirancang khusus untuk lingkungan civitas akademika **Institut Teknologi Nasional Bandung (Itenas)** (Mahasiswa, Dosen, dan Staf Kampus). Platform ini memfasilitasi transaksi jual beli barang antar-anggota kampus secara terverifikasi dan aman melalui mekanisme pertemuan langsung (*Cash On Delivery* / COD) di zona aman kampus.
 
-## Learning Laravel
+Proyek ini dikembangkan sebagai Tugas Besar (Tubes) mata kuliah **Pemrograman Web**, yang dimulai pengerjaannya sejak **16 Desember 2026**.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Kontributor Proyek
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Nama Lengkap | NIM | Role | Akun GitHub | Fokus Kontribusi |
+| :--- | :--- | :--- | :--- | :--- |
+| **Farell Muhammad Rasaki** | `15-2025-003` | Product Manager & UI/UX Designer | [@razakymuhammad12-arch](https://github.com/razakymuhammad12-arch) | Perumusan konsep produk, alur bisnis COD, hak akses role, penyusunan *design system*, serta perancangan antarmuka autentikasi dan halaman utama di Figma. |
+| **M. Rasyad Iqrar Aulya** | `15-2025-022` | Frontend Developer & UI/UX Designer | [@rasyadaulya3](https://github.com/rasyadaulya3) | Penyusunan *design system* dan wireframe/mockup Figma bersama PM, serta implementasi (*slicing*) seluruh antarmuka web (Login, Register, Verifikasi Email, Lupa Password, Homepage Katalog, Detail Produk, Safe Zone COD, dan Pengaturan Akun). |
+| **Ferdian Rayhan** | `15-2025-021` | Backend Developer | [@MaazyStar](https://github.com/MaazyStar) | Inisialisasi arsitektur Laravel, pengembangan controller inti dan autentikasi, *role authorization middleware*, relasi Eloquent model (`User`, `Category`), serta operasi CRUD produk, profil, dan konfirmasi transaksi COD. |
+| **Muhammad Raysa Setiawan** | `15-2025-076` | Database Backend Developer | [@MRaysa23](https://github.com/MRaysa23) | Perancangan skema database MySQL, pembuatan Laravel *migrations* dan *seeders* data awal, serta optimasi penamaan indeks pada tabel produk. |
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Spesifikasi Fitur & Modul Aplikasi
 
-```bash
-composer require laravel/boost --dev
+### 1. Autentikasi & Manajemen Akun Pengguna
+- **Registrasi, Login & Verifikasi Email Kampus:** Sistem autentikasi terintegrasi (`01_Login`, `02_Register`, `03_Verifikasi_Email`) untuk memvalidasi identitas pengguna civitas akademika Itenas.
+- **Pemulihan Kata Sandi (Lupa Password):** Halaman dan alur pemulihan akun bagi pengguna yang lupa kata sandi.
+- **Pengaturan Akun & Profil Pengguna:** Halaman pengaturan akun yang terproteksi autentikasi (wajib login) serta pengelolaan profil pengguna dan profil penjual (`Profil_Penjual`) dengan dukungan penuh operasi CRUD.
 
-php artisan boost:install
-```
+### 2. Katalog Produk & Manajemen Barang
+- **Beranda Katalog & Filter Kategori:** Tampilan halaman utama (`04_Homepage_Katalog`) serta halaman kategori spesifik seperti elektronik (`04b_Homepage_Elektronik`) untuk memudahkan pencarian barang.
+- **Halaman Detail Produk:** Menampilkan informasi lengkap barang, status ketersediaan, profil penjual, serta tombol aksi untuk berinteraksi dengan penjual (`Detail_Barang`).
+- **CRUD Data Produk:** Pengelolaan data barang (*Create, Read, Update, Delete*) yang terhubung langsung dengan relasi pengguna (`User`) dan kategori (`Category`).
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 3. Safe Zone COD & Konfirmasi Transaksi
+- **Peta & Daftar Safe Zone COD Kampus:** Halaman khusus (`Safe_Zone_COD`) yang menyediakan pilihan titik temu transaksi COD yang aman di area kampus Itenas.
+- **Pengajuan Pertemuan & Konfirmasi Transaksi:** Alur pengajuan jadwal COD (`AjukanPertemuan`) dari halaman detail barang serta pencatatan konfirmasi transaksi (*transaksi confirm*) pada sisi backend.
 
-## Contributing
+### 4. Komunikasi Pembeli & Penjual
+- **Antarmuka Pesan Langsung:** Fitur kirim pesan (`KirimPesan` dan antarmuka `Chat_Dummy`) agar calon pembeli dan penjual dapat berkoordinasi sebelum melakukan pertemuan COD.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 5. Otorisasi & Keamanan Akses
+- **Role Authorization Middleware:** Pembatasan akses rute dan fitur berdasarkan peran pengguna sehingga halaman privat dan operasi pengelolaan data hanya dapat dijalankan oleh pengguna yang berwenang.
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Arsitektur Teknis & Desain
 
-## Security Vulnerabilities
+- **Arsitektur Fullstack Laravel:** Menggunakan framework Laravel sebagai basis terpadu untuk pengelolaan routing, tampilan Blade/Frontend, controller, Eloquent ORM, middleware otorisasi, serta migrasi database dalam satu repository.
+- **Struktur Database MySQL:** Dikelola melalui Laravel *migrations* dan *seeders* dengan relasi antar-entitas utama (`users`, `categories`, `products`, dan transaksi COD) serta pengaturan indeks tabel produk untuk menjaga performa kueri katalog.
+- **Design System UI/UX (`DS/FJB_Itenas_Components`):** Dirancang di Figma menggunakan identitas warna oranye khas Itenas yang dipadukan dengan netral arang gelap, skala tipografi baku (`Heading 1` 28/36, `Heading 2` 20/28, `Body` 14/22, `Caption` 12/18, `Button` 14/20), serta komponen UI terstandar (tombol, input form, badge status, navbar, dan kartu produk).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## Tautan Referensi
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Repository GitHub:** [github.com/razakymuhammad12-arch/Project-pemrograman-web](https://github.com/razakymuhammad12-arch/Project-pemrograman-web)
+- **Desain UI/UX Figma:** [Figma — Fakultas Jual Beli Itenas](https://www.figma.com/design/eedgv8JM48h37niFktKdYp/Untitled)
+
+---
+
+## Cara Menjalankan Proyek Secara Lokal
+
+1. **Clone repository**
+   ```bash
+   git clone [https://github.com/razakymuhammad12-arch/Project-pemrograman-web.git](https://github.com/razakymuhammad12-arch/Project-pemrograman-web.git)
+   cd Project-pemrograman-web
+   ```
+
+2. **Install dependensi backend dan frontend**
+   ```bash
+   composer install
+   npm install
+   ```
+
+3. **Konfigurasi environment**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Buka file `.env` dan sesuaikan konfigurasi koneksi MySQL (`DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`).
+
+4. **Jalankan migrasi dan seeder database**
+   ```bash
+   php artisan migrate --seed
+   ```
+
+5. **Build aset frontend dan jalankan server lokal**
+   ```bash
+   npm run build
+   php artisan serve
+   ```
+   Akses aplikasi melalui browser pada alamat `http://127.0.0.1:8000`.
