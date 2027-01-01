@@ -5,8 +5,10 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductImageController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TransactionController;
+use App\Models\Category;
 use App\Models\User;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
@@ -62,6 +64,17 @@ Route::get('/barang-tersimpan', function () {
 Route::get('/safezone-cod', function () {
     return view('produk.safezone-cod');
 })->name('safezone.cod');
+Route::get('/safe-zones', [TransactionController::class, 'locations'])->name('safezones.index');
+
+// Form tambah produk memakai kategori aktif dari database.
+Route::get('/produk/create', function () {
+    return view('produk.create', [
+        'categories' => Category::query()
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get(['id', 'name']),
+    ]);
+})->middleware('auth')->name('produk.create');
 
 
 // PROFIL PENJUAL
@@ -102,6 +115,13 @@ Route::get('/produk/{product}/images/{image}/content', [ProductImageController::
 
 // ROUTE YANG MEMERLUKAN LOGIN
 Route::middleware('auth')->group(function () {
+    Route::post('/transaksi-cod', [TransactionController::class, 'store'])->name('transaksi.cod.store');
+    Route::post('/transaksi-cod/{transaction}/accept', [TransactionController::class, 'accept'])
+        ->name('transaksi.cod.accept');
+    Route::post('/transaksi-cod/{transaction}/reject', [TransactionController::class, 'reject'])
+        ->name('transaksi.cod.reject');
+    Route::post('/transaksi-cod/{transaction}/cancel', [TransactionController::class, 'cancel'])
+        ->name('transaksi.cod.cancel');
 
     // HALAMAN JUALAN SAYA
     Route::get('/jualan-saya', function () {

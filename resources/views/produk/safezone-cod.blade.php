@@ -38,9 +38,15 @@
                     <a href="{{ route('login') }}" class="nav-link">Pesan</a>
                 </nav>
 
-                <a href="{{ route('login') }}" class="sell-button">
-                    + Jual Barang
-                </a>
+                @auth
+                    <a href="{{ route('produk.create') }}" class="sell-button">
+                        + Jual Barang
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" class="sell-button">
+                        + Jual Barang
+                    </a>
+                @endauth
 
                 <!-- PROFIL PENGGUNA -->
                 @auth

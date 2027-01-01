@@ -114,6 +114,15 @@ body {
     padding: 0 20px;
 }
 
+.product-created-banner {
+    margin-bottom: 24px;
+    padding: 14px 18px;
+    border: 1px solid #b9dfc5;
+    border-radius: 8px;
+    background: #eef9f1;
+    color: #216b39;
+}
+
 /* SEARCH */
 .search-section {
     background: white;

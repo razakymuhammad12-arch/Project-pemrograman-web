@@ -34,7 +34,7 @@
                         Halo, {{ Auth::user()->name }}
                     </span>
 
-                    <a href="{{ route('login') }}" class="sell-button">
+                    <a href="{{ route('produk.create') }}" class="sell-button">
                         Jual Barang
                     </a>
 
@@ -67,6 +67,12 @@
 
     <!-- MAIN CONTENT -->
     <main class="main-container">
+
+        @if (request()->query('produk') === 'dibuat')
+            <div class="product-created-banner" role="status">
+                Produk berhasil dikirim dan menunggu moderasi.
+            </div>
+        @endif
 
         <!-- SEARCH -->
         <section class="search-section">
