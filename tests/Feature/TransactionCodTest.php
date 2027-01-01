@@ -1061,6 +1061,7 @@ class TransactionCodTest extends TestCase
         $this->assertSame('check_in', $transaction->status);
         $this->assertNotNull($transaction->buyer_checked_out_at);
         $this->assertNull($transaction->seller_checked_out_at);
+        $this->assertNull($transaction->completed_at);
         $this->assertSame('reserved', $product->fresh()->availability_status);
     }
 
@@ -1099,6 +1100,29 @@ class TransactionCodTest extends TestCase
         $this->assertSame('completed', $transaction->fresh()->status);
         $this->assertNotNull($transaction->fresh()->buyer_checked_out_at);
         $this->assertNotNull($transaction->fresh()->seller_checked_out_at);
+        $this->assertSame(
+            $transaction->fresh()->seller_checked_out_at->toISOString(),
+            $transaction->fresh()->completed_at->toISOString(),
+        );
+        $this->assertSame('sold_out', $product->fresh()->availability_status);
+    }
+
+    public function test_repeated_checkout_does_not_change_completed_at(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-01-01T03:00:00+00:00'));
+        [$product, $transaction, $buyer, $seller] = $this->checkedInTransaction();
+
+        $this->actingAs($buyer)->postJson("/transaksi-cod/{$transaction->id}/check-out")->assertOk();
+        $this->actingAs($seller)->postJson("/transaksi-cod/{$transaction->id}/check-out")->assertOk();
+
+        $completedAt = $transaction->fresh()->completed_at->toISOString();
+        $this->travelTo(CarbonImmutable::parse('2027-01-01T03:01:00+00:00'));
+
+        $this->actingAs($seller)->postJson("/transaksi-cod/{$transaction->id}/check-out")->assertConflict();
+
+        $transaction->refresh();
+        $this->assertSame('completed', $transaction->status);
+        $this->assertSame($completedAt, $transaction->completed_at->toISOString());
         $this->assertSame('sold_out', $product->fresh()->availability_status);
     }
 

@@ -411,10 +411,12 @@ class TransactionController extends Controller
                 abort(409, 'Pihak ini sudah melakukan checkout.');
             }
 
-            $updates = [$timestampColumn => CarbonImmutable::now('UTC')];
+            $checkoutAt = CarbonImmutable::now('UTC');
+            $updates = [$timestampColumn => $checkoutAt];
 
             if ($lockedTransaction->{$otherTimestampColumn} !== null) {
                 $updates['status'] = 'completed';
+                $updates['completed_at'] = $checkoutAt;
             }
 
             $lockedTransaction->forceFill($updates)->save();
