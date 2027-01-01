@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -64,6 +65,21 @@
                 <h2 class="product-price">
                     Harga Produk
                 </h2>
+
+                <!-- TOMBOL FAVORIT -->
+                <button
+                    type="button"
+                    class="favorite-button"
+                    id="favoriteButton"
+                    data-product-id="preview-product">
+
+                    <span id="favoriteIcon">♡</span>
+
+                    <span id="favoriteText">
+                        Simpan ke Favorit
+                    </span>
+
+                </button>
 
                 <!-- DESKRIPSI -->
                 <div class="product-description">

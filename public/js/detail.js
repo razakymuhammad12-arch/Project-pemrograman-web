@@ -1,3 +1,4 @@
+
 // MODAL COD
 function openCodModal() {
     document.getElementById('codModal').classList.add('active');
@@ -59,7 +60,6 @@ if (codForm) {
         );
 
         closeCodModal();
-
         codForm.reset();
 
     });
@@ -82,15 +82,108 @@ function copyWhatsappMessage() {
     navigator.clipboard.writeText(message)
 
         .then(function() {
-
             alert('Pesan berhasil disalin!');
-
         })
 
         .catch(function() {
-
             alert('Pesan gagal disalin. Silakan coba kembali.');
-
         });
 
 }
+
+
+// ==================================
+// FITUR FAVORIT
+// ==================================
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    const favoriteButton = document.getElementById('favoriteButton');
+    const favoriteIcon = document.getElementById('favoriteIcon');
+    const favoriteText = document.getElementById('favoriteText');
+
+    if (!favoriteButton) {
+        return;
+    }
+
+    // ID produk sementara
+    const productId = favoriteButton.dataset.productId;
+
+    // Mengambil data produk dari halaman
+    const productName = document.querySelector('.product-name').innerText.trim();
+    const productPrice = document.querySelector('.product-price').innerText.trim();
+
+    // Mengambil daftar favorit
+    function getFavorites() {
+
+        return JSON.parse(localStorage.getItem('fjb_favorites')) || [];
+
+    }
+
+    // Memeriksa apakah produk sudah disimpan
+    function checkFavorite() {
+
+        const favorites = getFavorites();
+
+        return favorites.some(function(product) {
+            return product.id === productId;
+        });
+
+    }
+
+    // Mengubah tampilan tombol
+    function updateFavoriteButton() {
+
+        if (checkFavorite()) {
+
+            favoriteButton.classList.add('active');
+            favoriteIcon.innerHTML = '♥';
+            favoriteText.innerText = 'Hapus dari Favorit';
+
+        } else {
+
+            favoriteButton.classList.remove('active');
+            favoriteIcon.innerHTML = '♡';
+            favoriteText.innerText = 'Simpan ke Favorit';
+
+        }
+
+    }
+
+    // Menambahkan atau menghapus favorit
+    favoriteButton.addEventListener('click', function() {
+
+        let favorites = getFavorites();
+
+        if (checkFavorite()) {
+
+            favorites = favorites.filter(function(product) {
+                return product.id !== productId;
+            });
+
+            alert('Produk dihapus dari favorit.');
+
+        } else {
+
+            const product = {
+                id: productId,
+                name: productName,
+                price: productPrice
+            };
+
+            favorites.push(product);
+
+            alert('Produk berhasil disimpan ke favorit.');
+
+        }
+
+        localStorage.setItem('fjb_favorites', JSON.stringify(favorites));
+
+        updateFavoriteButton();
+
+    });
+
+    // Memeriksa status favorit ketika halaman dibuka
+    updateFavoriteButton();
+
+});

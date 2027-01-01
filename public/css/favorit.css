@@ -1,0 +1,344 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6f8;
+    color: #252525;
+}
+
+/* HEADER */
+
+.favorite-header {
+    background: white;
+    padding: 12px 7%;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #222;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo b {
+    color: #f28c28;
+}
+
+.header-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.header-menu a,
+.back-home {
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.header-menu a.active {
+    color: #f28c28;
+    font-weight: bold;
+}
+
+.back-home {
+    padding: 10px 17px;
+    border: 1px solid #dddddd;
+    border-radius: 7px;
+}
+
+/* KONTEN */
+
+.favorite-container {
+    width: 86%;
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+.favorite-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.page-label {
+    color: #f28c28;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.favorite-heading h1 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.page-description {
+    color: #888;
+    font-size: 14px;
+}
+
+.favorite-count {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 125px;
+    padding: 15px 20px;
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+}
+
+.favorite-count span {
+    color: #f28c28;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.favorite-count small {
+    color: #888;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* DAFTAR FAVORIT */
+
+.favorite-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+}
+
+.section-heading span {
+    color: #888;
+    font-size: 13px;
+}
+
+.favorite-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* KARTU PRODUK */
+
+.favorite-card {
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    transition: 0.2s;
+}
+
+.favorite-card:hover {
+    border-color: #f28c28;
+    transform: translateY(-3px);
+}
+
+.favorite-image {
+    height: 190px;
+    background: #f1f2f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #aaaaaa;
+    font-size: 13px;
+}
+
+.favorite-info {
+    padding: 16px;
+}
+
+.favorite-info h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.favorite-price {
+    color: #f28c28;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 17px;
+}
+
+.favorite-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.detail-button,
+.remove-button {
+    flex: 1;
+    padding: 10px 7px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.detail-button {
+    background: #f28c28;
+    color: white;
+    border: 1px solid #f28c28;
+}
+
+.remove-button {
+    background: white;
+    color: #c2420b;
+    border: 1px solid #e5c5b8;
+}
+
+/* TAMPILAN KOSONG */
+
+.empty-favorite {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.empty-icon {
+    font-size: 65px;
+    color: #f28c28;
+    margin-bottom: 15px;
+}
+
+.empty-favorite h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.empty-favorite p {
+    max-width: 420px;
+    margin: 0 auto 22px;
+    color: #888;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.browse-button {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #f28c28;
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .favorite-header {
+        padding: 10px 5%;
+    }
+
+    .header-container {
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .logo img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .header-menu {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .header-menu a {
+        font-size: 12px;
+    }
+
+    .favorite-container {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .favorite-heading {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .favorite-heading h1 {
+        font-size: 23px;
+    }
+
+    .favorite-count {
+        min-width: 95px;
+        padding: 12px;
+    }
+
+    .favorite-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .favorite-section {
+        padding: 16px;
+    }
+
+    .favorite-image {
+        height: 140px;
+    }
+
+    .favorite-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .favorite-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .favorite-heading {
+        flex-direction: column;
+    }
+}

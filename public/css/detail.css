@@ -411,3 +411,39 @@ body {
 .safezone-button:hover {
     background: #fff5d9;
 }
+/* TOMBOL FAVORIT */
+
+.favorite-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    background: #ffffff;
+    color: #555555;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.favorite-button:hover {
+    background: #fff5ed;
+    border-color: #f28c28;
+}
+
+.favorite-button #favoriteIcon {
+    font-size: 23px;
+    line-height: 1;
+}
+
+.favorite-button.active {
+    color: #f28c28;
+    background: #fff5ed;
+    border-color: #f28c28;
+}

@@ -24,6 +24,7 @@
                 <a href="#kategori">Kategori</a>
                 <a href="#produk">Produk</a>
                 <a href="{{ route('safezone.cod') }}">Safezone COD</a>
+                <a href="{{ route('produk.favorit') }}">♡ Barang Tersimpan</a>
             </nav>
 
             <div class="header-user">
