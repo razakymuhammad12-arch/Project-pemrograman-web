@@ -52,6 +52,11 @@ Route::get('/detail-produk', function () {
     return view('produk.detail');
 })->name('produk.detail.preview');
 
+// Halaman Barang Tersimpan
+Route::get('/barang-tersimpan', function () {
+    return view('produk.favorit');
+})->name('produk.favorit');
+
 // Halaman Safezone COD
 Route::get('/safezone-cod', function () {
     return view('produk.safezone-cod');
