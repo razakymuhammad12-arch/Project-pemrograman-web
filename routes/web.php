@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Admin\ProductModerationController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductImageController;
 use App\Http\Controllers\TransactionController;
@@ -123,6 +124,13 @@ Route::middleware('auth')->group(function () {
         ->name('transaksi.cod.history.show');
 
     Route::prefix('admin')->middleware('role:admin')->name('admin.')->group(function () {
+        Route::patch('/produk/{product}/approve', [ProductModerationController::class, 'approve'])
+            ->whereNumber('product')
+            ->name('produk.moderasi.approve');
+        Route::patch('/produk/{product}/reject', [ProductModerationController::class, 'reject'])
+            ->whereNumber('product')
+            ->name('produk.moderasi.reject');
+
         Route::get('/transaksi-cod/riwayat', [TransactionHistoryController::class, 'adminIndex'])
             ->name('transaksi.cod.history.index');
         Route::get('/transaksi-cod/riwayat/{transaction}', [TransactionHistoryController::class, 'adminShow'])
