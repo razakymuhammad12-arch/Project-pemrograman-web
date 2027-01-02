@@ -1,189 +1,589 @@
 
-// MODAL COD
-function openCodModal() {
-    document.getElementById('codModal').classList.add('active');
-}
+document.addEventListener('DOMContentLoaded', function () {
 
-function closeCodModal() {
-    document.getElementById('codModal').classList.remove('active');
-}
+    // ==================================
+    // ELEMEN HTML
+    // ==================================
 
+    const productName = document.getElementById('productName');
+    const productPrice = document.getElementById('productPrice');
+    const productStatus = document.getElementById('productStatus');
+    const productDescription = document.getElementById('productDescription');
 
-// MODAL WHATSAPP
-function openWhatsappModal() {
-    document.getElementById('whatsappModal').classList.add('active');
-}
+    const mainImage = document.getElementById('mainImage');
+    const thumbnailList = document.getElementById('thumbnailList');
 
-function closeWhatsappModal() {
-    document.getElementById('whatsappModal').classList.remove('active');
-}
-
-
-// MENUTUP MODAL KETIKA AREA LUAR DIKLIK
-document.querySelectorAll('.modal-overlay').forEach(function(modal) {
-
-    modal.addEventListener('click', function(event) {
-
-        if (event.target === modal) {
-            modal.classList.remove('active');
-        }
-
-    });
-
-});
-
-
-// FORM PENGAJUAN COD
-const codForm = document.getElementById('codForm');
-
-if (codForm) {
-
-    codForm.addEventListener('submit', function(event) {
-
-        event.preventDefault();
-
-        const safeZone = document.getElementById('safeZone').value;
-        const meetingDate = document.getElementById('meetingDate').value;
-        const meetingTime = document.getElementById('meetingTime').value;
-
-        if (!safeZone || !meetingDate || !meetingTime) {
-            alert('Silakan lengkapi informasi pertemuan COD.');
-            return;
-        }
-
-        alert(
-            'Pengajuan COD berhasil diuji!\n\n' +
-            'Lokasi: ' + safeZone + '\n' +
-            'Tanggal: ' + meetingDate + '\n' +
-            'Waktu: ' + meetingTime + '\n\n' +
-            'Pengiriman pengajuan ke penjual belum dihubungkan ke backend.'
-        );
-
-        closeCodModal();
-        codForm.reset();
-
-    });
-
-}
-
-
-// MENYALIN PESAN WHATSAPP
-function copyWhatsappMessage() {
-
-    const message = document.getElementById('messagePreview').innerText.trim();
-
-    if (!message || message === 'Pesan produk akan ditampilkan di sini.') {
-
-        alert('Pesan belum tersedia karena data produk dan penjual belum dihubungkan.');
-
-        return;
-    }
-
-    navigator.clipboard.writeText(message)
-
-        .then(function() {
-            alert('Pesan berhasil disalin!');
-        })
-
-        .catch(function() {
-            alert('Pesan gagal disalin. Silakan coba kembali.');
-        });
-
-}
-
-
-// ==================================
-// FITUR FAVORIT
-// ==================================
-
-document.addEventListener('DOMContentLoaded', function() {
+    const specificationList = document.getElementById('specificationList');
 
     const favoriteButton = document.getElementById('favoriteButton');
     const favoriteIcon = document.getElementById('favoriteIcon');
     const favoriteText = document.getElementById('favoriteText');
 
-    if (!favoriteButton) {
-        return;
+    const codForm = document.getElementById('codForm');
+    const safeZone = document.getElementById('safeZone');
+
+
+    // ==================================
+    // ID PRODUK
+    // ==================================
+
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get('id');
+
+    let currentProduct = null;
+
+
+    // ==================================
+    // FORMAT HARGA
+    // ==================================
+
+    function formatPrice(price) {
+
+        return 'Rp ' + Number(price).toLocaleString('id-ID');
+
     }
 
-    // ID produk sementara
-    const productId = favoriteButton.dataset.productId;
 
-    // Mengambil data produk dari halaman
-    const productName = document.querySelector('.product-name').innerText.trim();
-    const productPrice = document.querySelector('.product-price').innerText.trim();
+    // ==================================
+    // MENGAMBIL DETAIL PRODUK
+    // ==================================
 
-    // Mengambil daftar favorit
+    async function loadProduct() {
+
+        if (!productId) {
+
+            productName.textContent = 'Produk tidak ditemukan';
+            productPrice.textContent = '-';
+
+            return;
+
+        }
+
+        try {
+
+            const response = await fetch('/produk/' + encodeURIComponent(productId), {
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error('Data produk gagal diambil.');
+            }
+
+            const result = await response.json();
+
+            // Menyesuaikan dengan kemungkinan pembungkus data API.
+            const product = result.data || result;
+
+            currentProduct = product;
+
+            // Nama produk
+            productName.textContent = product.name || 'Nama tidak tersedia';
+
+            // Harga produk
+            productPrice.textContent = formatPrice(product.price || 0);
+
+            // Status produk
+            productStatus.textContent = product.availability_status || 'Tidak tersedia';
+
+            // Deskripsi
+            productDescription.textContent =
+                product.description || 'Belum ada deskripsi produk.';
+
+            // Spesifikasi
+            specificationList.innerHTML = '';
+
+            const specifications = [
+                {
+                    label: 'Kondisi',
+                    value: product.condition || '-'
+                },
+                {
+                    label: 'Kategori',
+                    value: product.category?.name || '-'
+                }
+            ];
+
+            specifications.forEach(function (item) {
+
+                const row = document.createElement('div');
+
+                row.className = 'specification-item';
+
+                const label = document.createElement('strong');
+                label.textContent = item.label + ': ';
+
+                const value = document.createElement('span');
+                value.textContent = item.value;
+
+                row.appendChild(label);
+                row.appendChild(value);
+
+                specificationList.appendChild(row);
+
+            });
+
+
+            // ==================================
+            // FOTO PRODUK
+            // ==================================
+
+            const images = product.images || [];
+
+            mainImage.innerHTML = '';
+            thumbnailList.innerHTML = '';
+
+            if (images.length > 0) {
+
+                const primaryImage = images.find(function (image) {
+                    return image.is_primary;
+                }) || images[0];
+
+                showMainImage(primaryImage.content_url);
+
+                images.forEach(function (image) {
+
+                    const thumbnail = document.createElement('img');
+
+                    thumbnail.src = image.content_url;
+                    thumbnail.alt = product.name || 'Foto produk';
+
+                    thumbnail.addEventListener('click', function () {
+                        showMainImage(image.content_url);
+                    });
+
+                    thumbnailList.appendChild(thumbnail);
+
+                });
+
+            } else {
+
+                mainImage.textContent = 'Foto produk belum tersedia.';
+
+            }
+
+
+            // ==================================
+            // INFORMASI PENJUAL
+            // ==================================
+
+            const sellerName = document.getElementById('sellerName');
+            const sellerDescription = document.getElementById('sellerDescription');
+
+            if (sellerName) {
+                sellerName.textContent = 'Informasi penjual belum tersedia';
+            }
+
+            if (sellerDescription) {
+                sellerDescription.textContent =
+                    'Data penjual belum disediakan oleh endpoint detail produk.';
+            }
+
+
+            // ==================================
+            // UPDATE FAVORIT
+            // ==================================
+
+            if (favoriteButton) {
+
+                favoriteButton.dataset.productId = String(product.id);
+
+                updateFavoriteButton();
+
+            }
+
+
+            // ==================================
+            // PESAN WHATSAPP
+            // ==================================
+
+            const messagePreview = document.getElementById('messagePreview');
+
+            if (messagePreview) {
+
+                messagePreview.textContent =
+                    'Halo, saya tertarik dengan produk ' +
+                    product.name +
+                    ' dengan harga ' +
+                    formatPrice(product.price) +
+                    '. Apakah produk ini masih tersedia?';
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            productName.textContent = 'Produk gagal dimuat';
+            productPrice.textContent = '-';
+            productDescription.textContent =
+                'Data produk tidak dapat ditampilkan. Silakan coba kembali.';
+
+        }
+
+    }
+
+
+    // ==================================
+    // MENAMPILKAN FOTO UTAMA
+    // ==================================
+
+    function showMainImage(imageUrl) {
+
+        mainImage.innerHTML = '';
+
+        const image = document.createElement('img');
+
+        image.src = imageUrl;
+        image.alt = 'Foto produk';
+
+        mainImage.appendChild(image);
+
+    }
+
+
+    // ==================================
+    // FITUR FAVORIT
+    // ==================================
+
     function getFavorites() {
 
-        return JSON.parse(localStorage.getItem('fjb_favorites')) || [];
+        try {
+            return JSON.parse(localStorage.getItem('fjb_favorites')) || [];
+        } catch (error) {
+            return [];
+        }
 
     }
 
-    // Memeriksa apakah produk sudah disimpan
-    function checkFavorite() {
+
+    function updateFavoriteButton() {
+
+        if (!favoriteButton || !currentProduct) return;
 
         const favorites = getFavorites();
 
-        return favorites.some(function(product) {
-            return product.id === productId;
+        const isFavorite = favorites.some(function (product) {
+            return String(product.id) === String(currentProduct.id);
         });
 
-    }
-
-    // Mengubah tampilan tombol
-    function updateFavoriteButton() {
-
-        if (checkFavorite()) {
+        if (isFavorite) {
 
             favoriteButton.classList.add('active');
-            favoriteIcon.innerHTML = '♥';
-            favoriteText.innerText = 'Hapus dari Favorit';
+            favoriteIcon.textContent = '♥';
+            favoriteText.textContent = 'Hapus dari Favorit';
 
         } else {
 
             favoriteButton.classList.remove('active');
-            favoriteIcon.innerHTML = '♡';
-            favoriteText.innerText = 'Simpan ke Favorit';
+            favoriteIcon.textContent = '♡';
+            favoriteText.textContent = 'Simpan ke Favorit';
 
         }
 
     }
 
-    // Menambahkan atau menghapus favorit
-    favoriteButton.addEventListener('click', function() {
 
-        let favorites = getFavorites();
+    if (favoriteButton) {
 
-        if (checkFavorite()) {
+        favoriteButton.addEventListener('click', function () {
 
-            favorites = favorites.filter(function(product) {
-                return product.id !== productId;
+            if (!currentProduct) {
+                alert('Data produk belum tersedia.');
+                return;
+            }
+
+            let favorites = getFavorites();
+
+            const isFavorite = favorites.some(function (product) {
+                return String(product.id) === String(currentProduct.id);
             });
 
-            alert('Produk dihapus dari favorit.');
+            if (isFavorite) {
 
-        } else {
+                favorites = favorites.filter(function (product) {
+                    return String(product.id) !== String(currentProduct.id);
+                });
 
-            const product = {
-                id: productId,
-                name: productName,
-                price: productPrice
-            };
+                alert('Produk dihapus dari favorit.');
 
-            favorites.push(product);
+            } else {
 
-            alert('Produk berhasil disimpan ke favorit.');
+                favorites.push({
+                    id: String(currentProduct.id),
+                    name: currentProduct.name,
+                    price: formatPrice(currentProduct.price)
+                });
 
-        }
+                alert('Produk berhasil disimpan ke favorit.');
 
-        localStorage.setItem('fjb_favorites', JSON.stringify(favorites));
+            }
 
-        updateFavoriteButton();
+            localStorage.setItem('fjb_favorites', JSON.stringify(favorites));
+
+            updateFavoriteButton();
+
+        });
+
+    }
+
+
+    // ==================================
+    // MODAL COD
+    // ==================================
+
+    window.openCodModal = function () {
+
+        document.getElementById('codModal').classList.add('active');
+
+    };
+
+
+    window.closeCodModal = function () {
+
+        document.getElementById('codModal').classList.remove('active');
+
+    };
+
+
+    // ==================================
+    // MODAL WHATSAPP
+    // ==================================
+
+    window.openWhatsappModal = function () {
+
+        document.getElementById('whatsappModal').classList.add('active');
+
+    };
+
+
+    window.closeWhatsappModal = function () {
+
+        document.getElementById('whatsappModal').classList.remove('active');
+
+    };
+
+
+    // ==================================
+    // MENUTUP MODAL
+    // ==================================
+
+    document.querySelectorAll('.modal-overlay').forEach(function (modal) {
+
+        modal.addEventListener('click', function (event) {
+
+            if (event.target === modal) {
+                modal.classList.remove('active');
+            }
+
+        });
 
     });
 
-    // Memeriksa status favorit ketika halaman dibuka
-    updateFavoriteButton();
+
+    // ==================================
+    // MENGAMBIL SAFE ZONE
+    // ==================================
+
+    async function loadSafeZones() {
+
+        if (!safeZone) return;
+
+        try {
+
+            const response = await fetch('/safe-zones', {
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error('Gagal mengambil lokasi.');
+            }
+
+            const result = await response.json();
+
+            safeZone.innerHTML =
+                '<option value="">Pilih lokasi pertemuan</option>';
+
+            (result.data || []).forEach(function (location) {
+
+                const option = document.createElement('option');
+
+                option.value = location.id;
+                option.textContent = location.name;
+
+                safeZone.appendChild(option);
+
+            });
+
+        } catch (error) {
+
+            console.error(error);
+
+            safeZone.innerHTML =
+                '<option value="">Lokasi gagal dimuat</option>';
+
+        }
+
+    }
+
+
+    // ==================================
+    // PENGAJUAN COD
+    // ==================================
+
+    if (codForm) {
+
+        codForm.addEventListener('submit', async function (event) {
+
+            event.preventDefault();
+
+            if (codForm.dataset.authenticated !== 'true') {
+
+                alert('Silakan login terlebih dahulu.');
+                window.location.href = '/login';
+
+                return;
+
+            }
+
+            if (!currentProduct) {
+
+                alert('Data produk belum tersedia.');
+                return;
+
+            }
+
+            const meetingDate = document.getElementById('meetingDate');
+            const meetingTime = document.getElementById('meetingTime');
+
+            if (!safeZone.value || !meetingDate.value || !meetingTime.value) {
+
+                alert('Silakan lengkapi informasi pertemuan COD.');
+                return;
+
+            }
+
+            const scheduledAt =
+                meetingDate.value + 'T' + meetingTime.value;
+
+            const submitButton = codForm.querySelector('.submit-cod');
+
+            submitButton.disabled = true;
+            submitButton.textContent = 'Mengirim...';
+
+            try {
+
+                const response = await fetch('/transaksi-cod', {
+
+                    method: 'POST',
+
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector(
+                            'meta[name="csrf-token"]'
+                        ).content
+                    },
+
+                    body: JSON.stringify({
+                        product_id: currentProduct.id,
+                        campus_location_id: safeZone.value,
+                        scheduled_at: scheduledAt
+                    })
+
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+
+                    if (response.status === 401) {
+
+                        window.location.href = '/login';
+                        return;
+
+                    }
+
+                    if (response.status === 422) {
+
+                        throw new Error(
+                            Object.values(result.errors || {})
+                                .flat()
+                                .join('\n') || 'Data pengajuan tidak valid.'
+                        );
+
+                    }
+
+                    throw new Error(
+                        result.message || 'Pengajuan COD gagal dikirim.'
+                    );
+
+                }
+
+                alert(
+                    'Pengajuan COD berhasil dikirim!\nKode transaksi: ' +
+                    (result.data?.transaction_code || '-')
+                );
+
+                closeCodModal();
+                codForm.reset();
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(error.message || 'Terjadi kesalahan.');
+
+            } finally {
+
+                submitButton.disabled = false;
+                submitButton.textContent = 'Kirim Pengajuan COD';
+
+            }
+
+        });
+
+    }
+
+
+    // ==================================
+    // MENYALIN PESAN WHATSAPP
+    // ==================================
+
+    window.copyWhatsappMessage = function () {
+
+        const messagePreview = document.getElementById('messagePreview');
+
+        const message = messagePreview.textContent.trim();
+
+        if (!currentProduct) {
+
+            alert('Data produk belum tersedia.');
+            return;
+
+        }
+
+        navigator.clipboard.writeText(message)
+
+            .then(function () {
+                alert('Pesan berhasil disalin!');
+            })
+
+            .catch(function () {
+                alert('Pesan gagal disalin.');
+            });
+
+    };
+
+
+    // ==================================
+    // JALANKAN FUNGSI
+    // ==================================
+
+    loadProduct();
+    loadSafeZones();
 
 });
