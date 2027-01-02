@@ -4,6 +4,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!productGrid) return;
 
+    // Mengubah status produk menjadi teks
+    function getAvailabilityLabel(status) {
+        switch (status) {
+            case "available":
+                return "Tersedia";
+
+            case "reserved":
+                return "Sedang Dipesan";
+
+            case "sold_out":
+                return "Habis Terjual";
+
+            case "archived":
+                return "Diarsipkan";
+
+            default:
+                return "Status tidak diketahui";
+        }
+    }
+
     // Mengambil data produk dari backend
     async function loadProducts() {
         try {
@@ -18,8 +38,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             const result = await response.json();
-
-            // Mengambil daftar produk
             const products = result.data || [];
 
             productGrid.innerHTML = "";
@@ -34,7 +52,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 const card = document.createElement("div");
                 card.className = "product-card";
 
-                // Mengambil foto utama produk
                 const primaryImage = product.images?.find(
                     image => image.is_primary
                 ) || product.images?.[0];
@@ -43,11 +60,15 @@ document.addEventListener("DOMContentLoaded", function () {
                     ? primaryImage.content_url
                     : "";
 
+                const availability = product.availability_status;
+                const availabilityLabel =
+                    getAvailabilityLabel(availability);
+
                 card.innerHTML = `
                     <div class="product-image">
                         ${
                             imageUrl
-                                ? `<img src="${imageUrl}" alt="Foto ${product.name}">`
+                                ? `<img src="${imageUrl}" alt="Foto produk">`
                                 : "<span>Foto belum tersedia</span>"
                         }
                     </div>
@@ -56,6 +77,8 @@ document.addEventListener("DOMContentLoaded", function () {
                         <h3></h3>
                         <p class="product-price"></p>
                         <p class="product-location"></p>
+
+                        <span class="availability-status"></span>
 
                         <a href="/detail-produk?id=${encodeURIComponent(product.id)}"
                            class="buy-button">
@@ -71,6 +94,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 card.querySelector(".product-location").textContent =
                     product.category?.name || "Kategori lainnya";
+
+                card.querySelector(".availability-status").textContent =
+                    availabilityLabel;
+
+                card.querySelector(".availability-status").className =
+                    "availability-status status-" + availability;
 
                 productGrid.appendChild(card);
             });

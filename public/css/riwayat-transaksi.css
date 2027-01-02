@@ -478,3 +478,54 @@ body {
 .modal-actions .confirm-cancel:hover {
     background-color: #8f1d14;
 }
+/* STATUS TRANSAKSI */
+
+/* Menunggu konfirmasi */
+.transaction-status.status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* Diterima penjual */
+.transaction-status.status-accepted {
+    background-color: #d1e7dd;
+    color: #176b45;
+}
+
+/* Sedang berlangsung */
+.transaction-status.status-check_in {
+    background-color: #cfe2ff;
+    color: #084298;
+}
+
+/* Selesai */
+.transaction-status.status-completed {
+    background-color: #d1e7dd;
+    color: #176b45;
+}
+
+/* Dibatalkan */
+.transaction-status.status-cancelled {
+    background-color: #eeeeee;
+    color: #555555;
+}
+
+/* Ditolak */
+.transaction-status.status-rejected {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+/* Kedaluwarsa */
+.transaction-status.status-expired {
+    background-color: #e2e3e5;
+    color: #41464b;
+}
+
+/* STATUS AKHIR TRANSAKSI */
+.transaction-final-status {
+    font-size: 14px;
+    font-weight: bold;
+    color: #718096;
+    padding: 5px 0;
+}

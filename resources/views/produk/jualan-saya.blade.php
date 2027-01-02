@@ -52,11 +52,13 @@
         </div>
     </header>
 
+
     <!-- MAIN CONTENT -->
     <main class="container">
 
         <!-- PAGE TITLE -->
         <section class="page-heading">
+
             <div>
                 <h1>Jualan Saya</h1>
                 <p>Kelola semua barang yang kamu jual di FJB Itenas.</p>
@@ -75,7 +77,9 @@
                 </button>
 
             </div>
+
         </section>
+
 
         <!-- FILTER STATUS -->
         <section class="filter-section">
@@ -106,17 +110,16 @@
 
         </section>
 
-        <!-- PRODUCT LIST -->
+
+        <!-- DAFTAR PRODUK -->
         <section class="product-list" id="productList">
 
-            <!--
-                DAFTAR PRODUK AKAN DITAMPILKAN
-                SETELAH TERHUBUNG DENGAN DATABASE.
-            -->
+            <!-- Produk akan dimuat melalui JavaScript -->
 
         </section>
 
-        <!-- EMPTY STATE -->
+
+        <!-- JIKA BELUM ADA PRODUK -->
         <section class="empty-products" id="emptyProducts">
 
             <div class="empty-icon">📦</div>
@@ -137,27 +140,9 @@
 
     </main>
 
+
     <!-- JAVASCRIPT -->
-    <script>
-        const filterButtons = document.querySelectorAll(".filter-button");
-        const emptyProducts = document.getElementById("emptyProducts");
-
-        filterButtons.forEach(button => {
-            button.addEventListener("click", function () {
-
-                filterButtons.forEach(item => {
-                    item.classList.remove("active");
-                });
-
-                this.classList.add("active");
-
-                // Daftar produk belum terhubung ke database.
-                // Karena itu, tampilan kosong tetap ditampilkan.
-                emptyProducts.style.display = "block";
-
-            });
-        });
-    </script>
+    <script src="{{ asset('js/jualan-saya.js') }}"></script>
 
 </body>
 </html>

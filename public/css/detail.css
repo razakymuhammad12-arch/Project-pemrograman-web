@@ -444,3 +444,82 @@ body {
     background: #fff5ed;
     border-color: #f28c28;
 }
+/* ==================================
+   STATUS KETERSEDIAAN PRODUK
+================================== */
+
+.product-status {
+    font-weight: bold;
+}
+
+/* Produk tersedia */
+.status-available {
+    background: #e5f7eb;
+    color: #188344;
+}
+
+/* Produk sedang dipesan */
+.status-reserved {
+    background: #fff3d6;
+    color: #9a6700;
+}
+
+/* Produk habis terjual */
+.status-sold_out {
+    background: #fde8e7;
+    color: #b42318;
+}
+
+/* Produk diarsipkan */
+.status-archived {
+    background: #eeeeee;
+    color: #666666;
+}
+
+/* ==================================
+   STATUS MODERASI PRODUK
+================================== */
+
+/* Menunggu persetujuan */
+.moderation-pending {
+    background: #fff3d6;
+    color: #9a6700;
+}
+
+/* Disetujui */
+.moderation-approved {
+    background: #e5f7eb;
+    color: #188344;
+}
+
+/* Ditolak */
+.moderation-rejected {
+    background: #fde8e7;
+    color: #b42318;
+}
+
+/* ==================================
+   TOMBOL COD NONAKTIF
+================================== */
+
+.cod-button:disabled {
+    background: #bdbdbd;
+    color: #666666;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.cod-button:disabled:hover {
+    opacity: 0.8;
+}
+
+/* ==================================
+   TOMBOL SUBMIT COD NONAKTIF
+================================== */
+
+.submit-cod:disabled {
+    background: #bdbdbd;
+    color: #666666;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
