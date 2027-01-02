@@ -625,3 +625,51 @@ body {
         text-align: center;
     }
 }
+
+/* STATUS MODERASI PRODUK */
+.product-status,
+.availability-status {
+    display: inline-block;
+    padding: 6px 10px;
+    margin: 5px 5px 5px 0;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Status persetujuan */
+.status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-approved {
+    background-color: #d1e7dd;
+    color: #176b45;
+}
+
+.status-rejected {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+/* Status ketersediaan */
+.status-available {
+    background-color: #d1e7dd;
+    color: #176b45;
+}
+
+.status-reserved {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-sold_out {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.status-archived {
+    background-color: #eeeeee;
+    color: #555555;
+}

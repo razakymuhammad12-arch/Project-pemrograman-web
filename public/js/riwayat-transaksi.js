@@ -16,7 +16,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Mengambil riwayat transaksi dari backend
     async function loadTransactions() {
-
         try {
             transactionList.innerHTML = "<p>Memuat riwayat transaksi...</p>";
 
@@ -37,7 +36,6 @@ document.addEventListener("DOMContentLoaded", function () {
             renderTransactions();
 
         } catch (error) {
-
             transactionList.innerHTML = `
                 <p>Riwayat transaksi belum dapat dimuat.
                 Pastikan kamu sudah login.</p>
@@ -64,7 +62,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Format tanggal
     function formatDate(value) {
-
         if (!value) return "-";
 
         return new Date(value).toLocaleString("id-ID", {
@@ -74,9 +71,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Nama status transaksi
+    // Nama status transaksi dari backend
     function getStatusName(status) {
-
         const names = {
             pending: "Menunggu Konfirmasi",
             accepted: "Menunggu Check-in di Lokasi",
@@ -87,7 +83,22 @@ document.addEventListener("DOMContentLoaded", function () {
             expired: "Kedaluwarsa"
         };
 
-        return names[status] || status;
+        return names[status] || "Status Tidak Diketahui";
+    }
+
+    // Menentukan progress transaksi
+    function getProgress(status) {
+        const progress = {
+            pending: 1,
+            accepted: 2,
+            check_in: 3,
+            completed: 4,
+            rejected: 0,
+            cancelled: 0,
+            expired: 0
+        };
+
+        return progress[status] ?? 0;
     }
 
     // Menampilkan daftar transaksi
@@ -135,16 +146,12 @@ document.addEventListener("DOMContentLoaded", function () {
             const sellerName = transaction.seller?.name || "-";
             const locationName = transaction.campus_location?.name || "-";
 
-            // Pembatalan hanya bisa dilakukan oleh pembeli
+            // Pembatalan hanya ditampilkan untuk pembeli
             const canCancel =
                 transaction.viewer_role === "buyer" &&
                 ["pending", "accepted"].includes(transaction.status);
 
-            let progress = 1;
-
-            if (transaction.status === "accepted") progress = 2;
-            if (transaction.status === "check_in") progress = 3;
-            if (transaction.status === "completed") progress = 4;
+            const progress = getProgress(transaction.status);
 
             const card = document.createElement("div");
             card.className = "transaction-card";
@@ -157,20 +164,28 @@ document.addEventListener("DOMContentLoaded", function () {
                         <h2>${escapeHTML(transaction.transaction_code)}</h2>
                     </div>
 
-                    <span class="transaction-status">
+                    <span class="transaction-status status-${escapeHTML(transaction.status)}">
                         ${escapeHTML(getStatusName(transaction.status))}
                     </span>
 
                 </div>
 
-                <div class="transaction-progress">
+                ${progress > 0 ? `
+                    <div class="transaction-progress">
 
-                    ${createProgress(1, "Pengajuan COD", progress)}
-                    ${createProgress(2, "Disetujui penjual", progress)}
-                    ${createProgress(3, "Check-in lokasi", progress)}
-                    ${createProgress(4, "Check-out selesai", progress)}
+                        ${createProgress(1, "Pengajuan COD", progress)}
+                        ${createProgress(2, "Disetujui penjual", progress)}
+                        ${createProgress(3, "Check-in lokasi", progress)}
+                        ${createProgress(4, "Check-out selesai", progress)}
 
-                </div>
+                    </div>
+                ` : `
+                    <div class="transaction-progress">
+                        <p class="transaction-final-status">
+                            ${escapeHTML(getStatusName(transaction.status))}
+                        </p>
+                    </div>
+                `}
 
                 <div class="transaction-body">
 
@@ -258,7 +273,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Membuka modal pembatalan
     function addCancelEvents() {
-
         document.querySelectorAll(".cancel-button").forEach(button => {
 
             button.addEventListener("click", function () {
@@ -272,7 +286,6 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
         });
-
     }
 
     // Menutup modal

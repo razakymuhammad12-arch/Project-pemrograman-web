@@ -57,28 +57,6 @@
         </section>
 
 
-        <!-- DAFTAR TRANSAKSI -->
-        <section class="transaction-list" id="transactionList">
-
-            <!-- Data transaksi akan dimuat melalui JavaScript -->
-
-        </section>
-
-
-        <!-- JIKA BELUM ADA TRANSAKSI -->
-        <section class="empty-transaction" id="emptyTransaction">
-
-            <div class="empty-icon">📦</div>
-
-            <h3>Belum Ada Transaksi COD</h3>
-
-            <p>
-                Riwayat transaksi COD kamu akan ditampilkan di sini.
-            </p>
-
-        </section>
-
-
         <!-- FILTER TRANSAKSI -->
         <section class="transaction-filter">
 
@@ -101,6 +79,28 @@
             <button class="filter-button" data-filter="cancelled">
                 Dibatalkan
             </button>
+
+        </section>
+
+
+        <!-- DAFTAR TRANSAKSI -->
+        <section class="transaction-list" id="transactionList">
+
+            <!-- Data transaksi akan dimuat melalui JavaScript -->
+
+        </section>
+
+
+        <!-- JIKA BELUM ADA TRANSAKSI -->
+        <section class="empty-transaction" id="emptyTransaction">
+
+            <div class="empty-icon">📦</div>
+
+            <h3>Belum Ada Transaksi COD</h3>
+
+            <p>
+                Riwayat transaksi COD kamu akan ditampilkan di sini.
+            </p>
 
         </section>
 
@@ -151,6 +151,7 @@
     </div>
 
 
+    <!-- JAVASCRIPT -->
     <script src="{{ asset('js/riwayat-transaksi.js') }}"></script>
 
 </body>

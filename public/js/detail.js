@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const mainImage = document.getElementById('mainImage');
     const thumbnailList = document.getElementById('thumbnailList');
-
     const specificationList = document.getElementById('specificationList');
 
     const favoriteButton = document.getElementById('favoriteButton');
@@ -21,6 +20,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const codForm = document.getElementById('codForm');
     const safeZone = document.getElementById('safeZone');
+    const codButton = document.querySelector('.cod-button');
+
+    const submitButton = codForm
+        ? codForm.querySelector('.submit-cod')
+        : null;
 
 
     // ==================================
@@ -38,8 +42,70 @@ document.addEventListener('DOMContentLoaded', function () {
     // ==================================
 
     function formatPrice(price) {
-
         return 'Rp ' + Number(price).toLocaleString('id-ID');
+    }
+
+
+    // ==================================
+    // LABEL STATUS PRODUK
+    // ==================================
+
+    function getAvailabilityLabel(status) {
+
+        const labels = {
+            available: 'Tersedia',
+            reserved: 'Sedang Dipesan',
+            sold_out: 'Habis Terjual',
+            archived: 'Diarsipkan'
+        };
+
+        return labels[status] || 'Status Tidak Diketahui';
+    }
+
+
+    function getModerationLabel(status) {
+
+        const labels = {
+            pending: 'Menunggu Persetujuan',
+            approved: 'Disetujui',
+            rejected: 'Ditolak'
+        };
+
+        return labels[status] || 'Status Tidak Diketahui';
+    }
+
+
+    // ==================================
+    // PENGECEKAN KETERSEDIAAN COD
+    // ==================================
+
+    function canSubmitCod() {
+
+        if (!currentProduct) return false;
+
+        return currentProduct.moderation_status === 'approved' &&
+               currentProduct.availability_status === 'available';
+
+    }
+
+
+    function updateCodButton() {
+
+        if (!codButton) return;
+
+        const available = canSubmitCod();
+
+        codButton.disabled = !available;
+
+        if (available) {
+
+            codButton.textContent = 'Ajukan Transaksi COD';
+
+        } else {
+
+            codButton.textContent = 'COD Tidak Tersedia';
+
+        }
 
     }
 
@@ -54,6 +120,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
             productName.textContent = 'Produk tidak ditemukan';
             productPrice.textContent = '-';
+            productStatus.textContent = 'Produk tidak ditemukan';
+
+            updateCodButton();
 
             return;
 
@@ -61,37 +130,71 @@ document.addEventListener('DOMContentLoaded', function () {
 
         try {
 
-            const response = await fetch('/produk/' + encodeURIComponent(productId), {
-                headers: {
-                    'Accept': 'application/json'
+            const response = await fetch(
+                '/produk/' + encodeURIComponent(productId),
+                {
+                    headers: {
+                        'Accept': 'application/json'
+                    }
                 }
-            });
+            );
 
             if (!response.ok) {
                 throw new Error('Data produk gagal diambil.');
             }
 
             const result = await response.json();
-
-            // Menyesuaikan dengan kemungkinan pembungkus data API.
             const product = result.data || result;
 
             currentProduct = product;
 
-            // Nama produk
-            productName.textContent = product.name || 'Nama tidak tersedia';
+            // Nama dan harga
+            productName.textContent =
+                product.name || 'Nama tidak tersedia';
 
-            // Harga produk
-            productPrice.textContent = formatPrice(product.price || 0);
+            productPrice.textContent =
+                formatPrice(product.price || 0);
 
-            // Status produk
-            productStatus.textContent = product.availability_status || 'Tidak tersedia';
 
-            // Deskripsi
+            // ==================================
+            // STATUS PRODUK
+            // ==================================
+
+            const availability = product.availability_status;
+            const moderation = product.moderation_status;
+
+            productStatus.textContent =
+                getAvailabilityLabel(availability);
+
+            productStatus.className =
+                'product-status status-' + (availability || 'undefined');
+
+            // Produk yang belum disetujui tidak dapat diajukan COD.
+            if (moderation !== 'approved') {
+
+                productStatus.textContent =
+                    getModerationLabel(moderation);
+
+                productStatus.className =
+                    'product-status moderation-' + (moderation || 'undefined');
+
+            }
+
+            updateCodButton();
+
+
+            // ==================================
+            // DESKRIPSI
+            // ==================================
+
             productDescription.textContent =
                 product.description || 'Belum ada deskripsi produk.';
 
-            // Spesifikasi
+
+            // ==================================
+            // SPESIFIKASI
+            // ==================================
+
             specificationList.innerHTML = '';
 
             const specifications = [
@@ -102,13 +205,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 {
                     label: 'Kategori',
                     value: product.category?.name || '-'
+                },
+                {
+                    label: 'Ketersediaan',
+                    value: getAvailabilityLabel(availability)
+                },
+                {
+                    label: 'Moderasi',
+                    value: getModerationLabel(moderation)
                 }
             ];
 
             specifications.forEach(function (item) {
 
                 const row = document.createElement('div');
-
                 row.className = 'specification-item';
 
                 const label = document.createElement('strong');
@@ -169,10 +279,12 @@ document.addEventListener('DOMContentLoaded', function () {
             // ==================================
 
             const sellerName = document.getElementById('sellerName');
-            const sellerDescription = document.getElementById('sellerDescription');
+            const sellerDescription =
+                document.getElementById('sellerDescription');
 
             if (sellerName) {
-                sellerName.textContent = 'Informasi penjual belum tersedia';
+                sellerName.textContent =
+                    'Informasi penjual belum tersedia';
             }
 
             if (sellerDescription) {
@@ -198,7 +310,8 @@ document.addEventListener('DOMContentLoaded', function () {
             // PESAN WHATSAPP
             // ==================================
 
-            const messagePreview = document.getElementById('messagePreview');
+            const messagePreview =
+                document.getElementById('messagePreview');
 
             if (messagePreview) {
 
@@ -217,8 +330,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
             productName.textContent = 'Produk gagal dimuat';
             productPrice.textContent = '-';
+
+            productStatus.textContent = 'Status tidak dapat dimuat';
+
             productDescription.textContent =
                 'Data produk tidak dapat ditampilkan. Silakan coba kembali.';
+
+            currentProduct = null;
+            updateCodButton();
 
         }
 
@@ -320,7 +439,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
             }
 
-            localStorage.setItem('fjb_favorites', JSON.stringify(favorites));
+            localStorage.setItem(
+                'fjb_favorites',
+                JSON.stringify(favorites)
+            );
 
             updateFavoriteButton();
 
@@ -334,6 +456,16 @@ document.addEventListener('DOMContentLoaded', function () {
     // ==================================
 
     window.openCodModal = function () {
+
+        if (!currentProduct) {
+            alert('Data produk belum tersedia.');
+            return;
+        }
+
+        if (!canSubmitCod()) {
+            alert('Produk belum memenuhi syarat untuk pengajuan COD.');
+            return;
+        }
 
         document.getElementById('codModal').classList.add('active');
 
@@ -449,17 +581,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
             }
 
-            if (!currentProduct) {
+            if (!canSubmitCod()) {
 
-                alert('Data produk belum tersedia.');
+                alert('Produk tidak tersedia untuk pengajuan COD.');
                 return;
 
             }
 
-            const meetingDate = document.getElementById('meetingDate');
-            const meetingTime = document.getElementById('meetingTime');
+            const meetingDate =
+                document.getElementById('meetingDate');
 
-            if (!safeZone.value || !meetingDate.value || !meetingTime.value) {
+            const meetingTime =
+                document.getElementById('meetingTime');
+
+            if (!safeZone.value ||
+                !meetingDate.value ||
+                !meetingTime.value) {
 
                 alert('Silakan lengkapi informasi pertemuan COD.');
                 return;
@@ -468,8 +605,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const scheduledAt =
                 meetingDate.value + 'T' + meetingTime.value;
-
-            const submitButton = codForm.querySelector('.submit-cod');
 
             submitButton.disabled = true;
             submitButton.textContent = 'Mengirim...';
@@ -555,7 +690,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     window.copyWhatsappMessage = function () {
 
-        const messagePreview = document.getElementById('messagePreview');
+        const messagePreview =
+            document.getElementById('messagePreview');
 
         const message = messagePreview.textContent.trim();
 
@@ -582,6 +718,8 @@ document.addEventListener('DOMContentLoaded', function () {
     // ==================================
     // JALANKAN FUNGSI
     // ==================================
+
+    updateCodButton();
 
     loadProduct();
     loadSafeZones();
