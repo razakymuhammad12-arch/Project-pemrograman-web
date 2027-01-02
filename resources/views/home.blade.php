@@ -128,14 +128,10 @@
                 </div>
             </div>
 
-            <!--
-                AREA INI DISIAPKAN UNTUK DATA PRODUK DARI DATABASE.
-                Backend nantinya mengisi product-card di dalam product-grid.
-            -->
-
+            <!-- DATA PRODUK DARI API -->
             <div class="product-grid" id="productGrid">
 
-                <!-- Data produk dari backend akan ditampilkan di sini -->
+                <!-- JavaScript akan menampilkan produk di sini -->
 
             </div>
 
@@ -153,6 +149,10 @@
         </p>
 
     </footer>
+
+
+    <!-- JAVASCRIPT HOMEPAGE -->
+    <script src="{{ asset('js/home.js') }}"></script>
 
 </body>
 </html>
