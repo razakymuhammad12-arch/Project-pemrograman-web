@@ -1,0 +1,480 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f8fa;
+    color: #172033;
+}
+
+/* HEADER */
+.header {
+    width: 100%;
+    background-color: white;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.header-container {
+    max-width: 1500px;
+    min-height: 72px;
+    margin: auto;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #172033;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.logo strong {
+    color: #c94b0c;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: #647080;
+    font-size: 15px;
+    padding: 25px 0;
+}
+
+.navigation a:hover,
+.navigation a.active {
+    color: #c94b0c;
+}
+
+.navigation a.active {
+    border-bottom: 3px solid #c94b0c;
+    font-weight: bold;
+}
+
+.user-profile {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #fff0d9;
+    color: #a84a12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* KONTEN */
+.container {
+    max-width: 1500px;
+    margin: 35px auto;
+    padding: 0 30px;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: #718096;
+    font-size: 16px;
+}
+
+.safezone-button {
+    padding: 14px 22px;
+    background-color: white;
+    border: 1px solid #d7dce2;
+    border-radius: 9px;
+    color: #172033;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* KARTU TRANSAKSI */
+.transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.transaction-card {
+    background-color: white;
+    border: 1px solid #f0d9ad;
+    border-radius: 18px;
+    padding: 26px;
+    margin-bottom: 20px;
+}
+
+.transaction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.transaction-code {
+    font-size: 13px;
+    color: #718096;
+    margin-bottom: 8px;
+}
+
+.transaction-header h2 {
+    font-size: 30px;
+}
+
+.transaction-status {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 20px;
+    background-color: #fff6e5;
+    color: #b45309;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* PROGRESS TRANSAKSI */
+.transaction-progress {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 25px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.progress-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.progress-number {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #edf0f3;
+    color: #647080;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.progress-step.done .progress-number {
+    background-color: #07835f;
+    color: white;
+}
+
+.progress-step.current .progress-number {
+    background-color: #c94b0c;
+    color: white;
+}
+
+.progress-info strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.progress-info span {
+    color: #718096;
+    font-size: 13px;
+}
+
+/* INFORMASI TRANSAKSI */
+.transaction-body {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 35px;
+    padding-top: 22px;
+}
+
+.transaction-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.detail-item span {
+    display: block;
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.detail-item strong {
+    font-size: 15px;
+}
+
+.transaction-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.transaction-actions button {
+    padding: 14px;
+    border-radius: 9px;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.checkin-button {
+    background-color: #07835f;
+    color: white;
+}
+
+.checkout-button {
+    background-color: #c94b0c;
+    color: white;
+}
+
+.reschedule-button {
+    background-color: white;
+    border: 1px solid #d7dce2 !important;
+    color: #172033;
+}
+
+.cancel-button {
+    background-color: white;
+    border: 1px solid #edcaca !important;
+    color: #b42318;
+}
+
+/* FILTER */
+.transaction-filter {
+    display: flex;
+    gap: 25px;
+    margin-top: 35px;
+    border-bottom: 1px solid #e5e7eb;
+    overflow-x: auto;
+}
+
+.filter-button {
+    padding: 15px 12px;
+    border: none;
+    background: none;
+    color: #647080;
+    font-size: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.filter-button.active {
+    color: #c94b0c;
+    font-weight: bold;
+    border-bottom: 3px solid #c94b0c;
+}
+
+/* TRANSAKSI KOSONG */
+.empty-transaction {
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.empty-transaction h3 {
+    margin-bottom: 10px;
+}
+
+.empty-transaction p {
+    color: #718096;
+    font-size: 14px;
+}
+
+/* MODAL PEMBATALAN */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 500px;
+    background-color: white;
+    padding: 28px;
+    border-radius: 14px;
+}
+
+.modal-content h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.modal-content label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.modal-content textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px;
+    border: 1px solid #d7dce2;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #d7dce2;
+    background-color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-actions .confirm-cancel {
+    background-color: #b42318;
+    border-color: #b42318;
+    color: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .header-container {
+        flex-wrap: wrap;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .navigation {
+        width: 100%;
+        overflow-x: auto;
+        gap: 20px;
+    }
+
+    .navigation a {
+        white-space: nowrap;
+        padding: 10px 0;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+
+    .page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .transaction-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .transaction-progress {
+        flex-direction: column;
+    }
+
+    .transaction-body {
+        grid-template-columns: 1fr;
+    }
+
+    .transaction-details {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+}
+
+/* PENYEMPURNAAN PEMBATALAN COD */
+
+.cancel-button {
+    transition: 0.2s ease;
+}
+
+.cancel-button:hover {
+    background-color: #fff1f0;
+    border-color: #b42318 !important;
+}
+
+/* MODAL PEMBATALAN */
+.modal-content {
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.modal-content textarea {
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.modal-content textarea:focus {
+    border-color: #c94b0c;
+}
+
+.modal-actions button {
+    transition: 0.2s ease;
+}
+
+.modal-actions button:hover {
+    opacity: 0.85;
+}
+
+.modal-actions .confirm-cancel:hover {
+    background-color: #8f1d14;
+}

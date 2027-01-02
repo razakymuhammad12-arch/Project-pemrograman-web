@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -10,47 +11,46 @@
 </head>
 <body>
 
-    
-<!-- HEADER -->
-<header class="site-header">
-    <div class="site-header-container">
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="site-header-container">
 
-        <!-- LOGO -->
-        <a href="{{ route('home') }}" class="site-logo">
-            <img src="{{ asset('images/Group 7.png') }}" alt="Logo FJB Itenas">
-            <span>FJB <strong>Itenas</strong></span>
-        </a>
+            <!-- LOGO -->
+            <a href="{{ route('home') }}" class="site-logo">
+                <img src="{{ asset('images/Group 7.png') }}" alt="Logo FJB Itenas">
+                <span>FJB <strong>Itenas</strong></span>
+            </a>
 
-        <!-- NAVIGASI -->
-        <nav class="site-navigation">
-            <a href="{{ route('home') }}">Beranda</a>
-            <a href="{{ route('produk.index') }}">Kategori</a>
-            <a href="{{ route('produk.index') }}">Produk</a>
-            <a href="{{ route('safezone.cod') }}">Safezone COD</a>
-            <a href="{{ route('produk.favorit') }}">♡ Barang Tersimpan</a>
-        </nav>
+            <!-- NAVIGASI -->
+            <nav class="site-navigation">
+                <a href="{{ route('home') }}">Beranda</a>
+                <a href="{{ route('produk.index') }}">Kategori</a>
+                <a href="{{ route('produk.index') }}">Produk</a>
+                <a href="{{ route('safezone.cod') }}">Safezone COD</a>
+                <a href="{{ route('produk.favorit') }}">♡ Barang Tersimpan</a>
+            </nav>
 
-        <!-- AKSI PENGGUNA -->
-        <div class="site-header-right">
+            <!-- AKSI PENGGUNA -->
+            <div class="site-header-right">
 
-            @guest
-                <a href="{{ route('login') }}" class="login-link">Masuk</a>
-                <a href="{{ route('register') }}" class="register-link">Daftar</a>
-            @else
-                <span class="header-user">
-                    Halo, {{ Auth::user()->name }}
-                </span>
-            @endguest
+                @guest
+                    <a href="{{ route('login') }}" class="login-link">Masuk</a>
+                    <a href="{{ route('register') }}" class="register-link">Daftar</a>
+                @else
+                    <span class="header-user">
+                        Halo, {{ Auth::user()->name }}
+                    </span>
+                @endguest
 
-            <button class="header-sell-button" type="button"
-                onclick="alert('Fitur jual barang akan dihubungkan ke backend.')">
-                Jual Barang
-            </button>
+                <button class="header-sell-button" type="button"
+                    onclick="alert('Fitur jual barang akan dihubungkan ke backend.')">
+                    Jual Barang
+                </button>
+
+            </div>
 
         </div>
-
-    </div>
-</header>
+    </header>
 
     <!-- MAIN CONTENT -->
     <main class="container">
@@ -62,10 +62,19 @@
                 <p>Kelola semua barang yang kamu jual di FJB Itenas.</p>
             </div>
 
-            <button class="profile-button" type="button"
-                onclick="alert('Profil penjual akan dihubungkan ke backend.')">
-                Lihat profil penjual
-            </button>
+            <!-- TOMBOL AKSI -->
+            <div class="page-actions">
+
+                <a href="{{ route('permintaan-cod') }}" class="cod-request-button">
+                    📩 Permintaan COD Masuk
+                </a>
+
+                <button class="profile-button" type="button"
+                    onclick="alert('Profil penjual akan dihubungkan ke backend.')">
+                    Lihat profil penjual
+                </button>
+
+            </div>
         </section>
 
         <!-- FILTER STATUS -->
