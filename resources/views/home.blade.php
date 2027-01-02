@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -14,19 +13,25 @@
     <header class="home-header">
         <div class="header-container">
 
+            <!-- LOGO -->
             <a href="{{ url('/home') }}" class="home-logo">
                 <img src="{{ asset('images/Group 7.png') }}" alt="Logo FJB Itenas">
                 <span>FJB <b>Itenas</b></span>
             </a>
 
+            <!-- NAVBAR -->
             <nav class="home-nav">
                 <a href="{{ url('/home') }}">Beranda</a>
                 <a href="#kategori">Kategori</a>
                 <a href="#produk">Produk</a>
                 <a href="{{ route('safezone.cod') }}">Safezone COD</a>
                 <a href="{{ route('produk.favorit') }}">♡ Barang Tersimpan</a>
+                <a href="{{ route('transaksi.cod.history.page') }}">
+                    Riwayat Transaksi
+                </a>
             </nav>
 
+            <!-- USER -->
             <div class="header-user">
 
                 @auth

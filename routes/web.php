@@ -34,7 +34,6 @@ Route::middleware('guest')->group(function () {
     Route::get('/verify', function () {
         return view('auth.verify');
     })->name('verify.preview');
-
 });
 
 // LUPA PASSWORD
@@ -66,9 +65,11 @@ Route::get('/barang-tersimpan', function () {
 Route::get('/safezone-cod', function () {
     return view('produk.safezone-cod');
 })->name('safezone.cod');
-Route::get('/safe-zones', [TransactionController::class, 'locations'])->name('safezones.index');
 
-// Form tambah produk memakai kategori aktif dari database.
+Route::get('/safe-zones', [TransactionController::class, 'locations'])
+    ->name('safezones.index');
+
+// FORM TAMBAH PRODUK
 Route::get('/produk/create', function () {
     return view('produk.create', [
         'categories' => Category::query()
@@ -77,7 +78,6 @@ Route::get('/produk/create', function () {
             ->get(['id', 'name']),
     ]);
 })->middleware('auth')->name('produk.create');
-
 
 // PROFIL PENJUAL
 Route::get('/profil-penjual/{user}', function (User $user) {
@@ -117,36 +117,50 @@ Route::get('/produk/{product}/images/{image}/content', [ProductImageController::
 
 // ROUTE YANG MEMERLUKAN LOGIN
 Route::middleware('auth')->group(function () {
+
+    // RIWAYAT TRANSAKSI COD
     Route::get('/transaksi-cod/riwayat', [TransactionHistoryController::class, 'index'])
         ->name('transaksi.cod.history.index');
+
     Route::get('/transaksi-cod/riwayat/{transaction}', [TransactionHistoryController::class, 'show'])
         ->whereNumber('transaction')
         ->name('transaksi.cod.history.show');
 
+    // ADMIN
     Route::prefix('admin')->middleware('role:admin')->name('admin.')->group(function () {
+
         Route::patch('/produk/{product}/approve', [ProductModerationController::class, 'approve'])
             ->whereNumber('product')
             ->name('produk.moderasi.approve');
+
         Route::patch('/produk/{product}/reject', [ProductModerationController::class, 'reject'])
             ->whereNumber('product')
             ->name('produk.moderasi.reject');
 
         Route::get('/transaksi-cod/riwayat', [TransactionHistoryController::class, 'adminIndex'])
             ->name('transaksi.cod.history.index');
+
         Route::get('/transaksi-cod/riwayat/{transaction}', [TransactionHistoryController::class, 'adminShow'])
             ->whereNumber('transaction')
             ->name('transaksi.cod.history.show');
     });
 
-    Route::post('/transaksi-cod', [TransactionController::class, 'store'])->name('transaksi.cod.store');
+    // TRANSAKSI COD
+    Route::post('/transaksi-cod', [TransactionController::class, 'store'])
+        ->name('transaksi.cod.store');
+
     Route::post('/transaksi-cod/{transaction}/accept', [TransactionController::class, 'accept'])
         ->name('transaksi.cod.accept');
+
     Route::post('/transaksi-cod/{transaction}/reject', [TransactionController::class, 'reject'])
         ->name('transaksi.cod.reject');
+
     Route::post('/transaksi-cod/{transaction}/cancel', [TransactionController::class, 'cancel'])
         ->name('transaksi.cod.cancel');
+
     Route::post('/transaksi-cod/{transaction}/check-in', [TransactionController::class, 'checkIn'])
         ->name('transaksi.cod.check-in');
+
     Route::post('/transaksi-cod/{transaction}/check-out', [TransactionController::class, 'checkOut'])
         ->name('transaksi.cod.check-out');
 
@@ -154,6 +168,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/jualan-saya', function () {
         return view('produk.jualan-saya');
     })->name('produk.jualan-saya');
+
+    // HALAMAN PERMINTAAN COD MASUK
+    Route::get('/permintaan-cod', function () {
+        return view('produk.permintaan-cod');
+    })->name('permintaan-cod');
+
+    // HALAMAN RIWAYAT TRANSAKSI COD
+    Route::get('/riwayat-transaksi', function () {
+        return view('produk.riwayat-transaksi');
+    })->name('transaksi.cod.history.page');
 
     // TAMBAH PRODUK
     Route::post('/produk', [ProductController::class, 'store'])
@@ -185,7 +209,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/produk/{product}/images/{image}', [ProductImageController::class, 'destroy'])
         ->whereNumber('image')
         ->name('produk.images.destroy');
-
 });
 
 // LOGOUT
